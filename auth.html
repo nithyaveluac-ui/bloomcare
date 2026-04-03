@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — BloomCare</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Feature: bloomcare-enhancements, AuthUI 1: page-shell */
+    .auth-page-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #fdf4f9 0%, #f3e8f8 100%);
+      position: relative;
+      overflow: hidden;
+      padding: 24px 16px;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--color-primary);
+      top: -100px;
+      left: -100px;
+    }
+    .orb-2 {
+      width: 350px;
+      height: 350px;
+      background: var(--color-secondary);
+      bottom: -80px;
+      right: -80px;
+    }
+
+    /* Feature: bloomcare-enhancements, AuthUI 2: back-link */
+    .back-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(233, 30, 140, 0.2);
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .back-link:hover {
+      transform: translateX(-2px);
+      text-decoration: none;
+      color: var(--color-primary);
+    }
+
+    /* Feature: bloomcare-enhancements, AuthUI 3: auth-card */
+    .auth-card-new {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 40px rgba(233, 30, 140, 0.15);
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-logo-new {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .auth-logo-new h1 {
+      font-size: 2rem;
+      color: var(--color-primary);
+      letter-spacing: -0.5px;
+    }
+    .auth-logo-new p {
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    /* Feature: bloomcare-enhancements, AuthUI 4: tab-switcher */
+    .tab-switcher {
+      display: flex;
+      background: var(--color-bg);
+      border-radius: 10px;
+      padding: 4px;
+      position: relative;
+      margin-bottom: 28px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-radius: 8px;
+      color: var(--color-text-muted);
+      transition: color 0.2s;
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-family);
+    }
+    .tab-btn.active {
+      color: var(--color-primary);
+    }
+    .tab-indicator {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      height: calc(100% - 8px);
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(233, 30, 140, 0.12);
+      transition: transform 0.25s ease;
+      z-index: 0;
+    }
+
+    /* Input with icon */
+    .input-icon-wrap {
+      position: relative;
+    }
+    .input-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+    .input-icon-wrap input {
+      padding-left: 38px;
+    }
+    .eye-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0;
+    }
+
+    /* Password strength bar */
+    .strength-bar-track {
+      height: 6px;
+      background: var(--color-border);
+      border-radius: 3px;
+      margin-top: 6px;
+      overflow: hidden;
+    }
+    .strength-bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 3px;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .strength-label-wrap {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 3px;
+    }
+    #strength-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* Submit button with spinner */
+    .btn-submit {
+      display: block;
+      width: 100%;
+      padding: 13px;
+      background: var(--color-primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-family);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      letter-spacing: 0.3px;
+    }
+    .btn-submit:hover {
+      background: var(--color-primary-dark);
+      box-shadow: 0 4px 14px rgba(233, 30, 140, 0.35);
+      transform: translateY(-1px);
+    }
+    .btn-submit:active {
+      transform: translateY(0);
+    }
+    .btn-submit.loading {
+      opacity: 0.85;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .btn-submit.loading::after {
+      content: '';
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Forgot password */
+    .forgot-btn {
+      background: none;
+      border: none;
+      color: var(--color-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+      font-family: var(--font-family);
+      float: right;
+      margin-top: -14px;
+      margin-bottom: 8px;
+    }
+    .forgot-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Divider */
+    .auth-divider {
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 0.8rem;
+      margin: 16px 0;
+      position: relative;
+    }
+    .auth-divider::before,
+    .auth-divider::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 42%;
+      height: 1px;
+      background: var(--color-border);
+    }
+    .auth-divider::before { left: 0; }
+    .auth-divider::after { right: 0; }
+
+    /* Guest button */
+    .btn-guest {
+      width: 100%;
+      padding: 11px;
+      background: transparent;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-family);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-guest:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    /* Terms checkbox */
+    .terms-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+    .terms-row input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--color-primary);
+      flex-shrink: 0;
+    }
+    .terms-row a {
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    /* Feature: bloomcare-enhancements, AuthUI 7: footer-note */
+    .auth-footer-note {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    /* Feature: bloomcare-enhancements, AuthUI 8: toast-notifications */
+    #toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast {
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 8px;
+      animation: toastIn 0.3s ease;
+    }
+    .toast-success { background: #22c55e; }
+    .toast-error   { background: #ef4444; }
+    .toast-info    { background: var(--color-primary); }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile */
+    @media (max-width: 520px) {
+      .auth-card-new {
+        padding: 28px 20px;
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Feature: bloomcare-enhancements, AuthUI 1: page-shell -->
+  <div class="auth-page-shell">
+
+    <!-- Decorative ambient orbs -->
+    <div class="orb orb-1" aria-hidden="true"></div>
+    <div class="orb orb-2" aria-hidden="true"></div>
+
+    <!-- Feature: bloomcare-enhancements, AuthUI 2: back-link -->
+    <a href="index.html" class="back-link">← Back</a>
+
+    <!-- Feature: bloomcare-enhancements, AuthUI 3: auth-card -->
+    <main role="main" class="auth-card-new">
+
+      <div class="auth-logo-new">
+        <h1>🌸 BloomCare</h1>
+        <p>Your personal women's health companion</p>
+      </div>
+
+      <!-- Feature: bloomcare-enhancements, AuthUI 4: tab-switcher -->
+      <div class="tab-switcher" role="tablist">
+        <div class="tab-indicator" id="tab-indicator" aria-hidden="true"></div>
+        <button
+          class="tab-btn active"
+          id="tab-login"
+          role="tab"
+          aria-selected="true"
+          aria-controls="login-panel"
+          onclick="switchTab('login')"
+        >Sign In</button>
+        <button
+          class="tab-btn"
+          id="tab-signup"
+          role="tab"
+          aria-selected="false"
+          aria-controls="signup-panel"
+          onclick="switchTab('signup')"
+        >Create Account</button>
+      </div>
+
+      <!-- Feature: bloomcare-enhancements, AuthUI 5: login-panel -->
+      <div id="login-panel" role="tabpanel" aria-labelledby="tab-login">
+        <form id="login-form" novalidate>
+
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon" aria-hidden="true">📧</span>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="jane@example.com"
+                autocomplete="email"
+                aria-label="Email address"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon" aria-hidden="true">🔒</span>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Your password"
+                autocomplete="current-password"
+                aria-label="Password"
+              />
+              <button
+                type="button"
+                class="eye-toggle"
+                id="login-eye"
+                aria-label="Toggle password visibility"
+                aria-pressed="false"
+                onclick="toggleEye('login-password', 'login-eye')"
+              >👁️</button>
+            </div>
+          </div>
+
+          <span id="login-error" class="field-error" role="alert" aria-live="polite"></span>
+
+          <button
+            type="button"
+            class="forgot-btn"
+            onclick="showToast('Password reset coming soon!', 'info')"
+          >Forgot password?</button>
+
+          <div style="clear:both; margin-bottom: 16px;"></div>
+
+          <button type="submit" class="btn-submit" id="login-submit-btn">Sign In →</button>
+
+        </form>
+
+        <div class="auth-divider">— or —</div>
+
+        <button class="btn-guest" onclick="continueAsGuest()">Continue as Guest</button>
+      </div>
+
+      <!-- Feature: bloomcare-enhancements, AuthUI 6: signup-panel -->
+      <div id="signup-panel" role="tabpanel" aria-labelledby="tab-signup" style="display:none;">
+        <form id="signup-form" novalidate>
+
+          <div class="form-group">
+            <label for="signup-name">Full Name</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon" aria-hidden="true">👤</span>
+              <input
+                type="text"
+                id="signup-name"
+                name="name"
+                placeholder="Jane Doe"
+                autocomplete="name"
+                aria-label="Full name"
+              />
+            </div>
+            <span id="name-error" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email">Email Address</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon" aria-hidden="true">📧</span>
+              <input
+                type="email"
+                id="signup-email"
+                name="email"
+                placeholder="jane@example.com"
+                autocomplete="email"
+                aria-label="Email address"
+              />
+            </div>
+            <span id="email-error" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password">Password</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon" aria-hidden="true">🔒</span>
+              <input
+                type="password"
+                id="signup-password"
+                name="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                aria-label="Password"
+                oninput="updateStrength(this.value)"
+              />
+              <button
+                type="button"
+                class="eye-toggle"
+                id="signup-eye"
+                aria-label="Toggle password visibility"
+                aria-pressed="false"
+                onclick="toggleEye('signup-password', 'signup-eye')"
+              >👁️</button>
+            </div>
+            <div class="strength-bar-track">
+              <div class="strength-bar-fill" id="strength-fill"></div>
+            </div>
+            <div class="strength-label-wrap">
+              <span id="strength-label" role="status"></span>
+            </div>
+            <span id="password-error" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-confirm">Confirm Password</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon" aria-hidden="true">🔒</span>
+              <input
+                type="password"
+                id="signup-confirm"
+                name="confirm"
+                placeholder="Repeat your password"
+                autocomplete="new-password"
+                aria-label="Confirm password"
+              />
+              <button
+                type="button"
+                class="eye-toggle"
+                id="confirm-eye"
+                aria-label="Toggle confirm password visibility"
+                aria-pressed="false"
+                onclick="toggleEye('signup-confirm', 'confirm-eye')"
+              >👁️</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-emergency">Emergency Contact Phone</label>
+            <div class="input-icon-wrap">
+              <span class="input-icon" aria-hidden="true">📞</span>
+              <input
+                type="tel"
+                id="signup-emergency"
+                name="emergencyContact"
+                placeholder="+1 555 000 0000"
+                autocomplete="tel"
+                aria-label="Emergency contact phone number"
+              />
+            </div>
+            <span id="emergencyContact-error" class="field-error" role="alert" aria-live="polite"></span>
+          </div>
+
+          <div class="terms-row">
+            <input type="checkbox" id="terms" aria-label="I agree to the Terms and Privacy Policy" />
+            <label for="terms">
+              I agree to the <a href="#" onclick="return false;">Terms</a> and <a href="#" onclick="return false;">Privacy Policy</a>
+            </label>
+          </div>
+
+          <button type="submit" class="btn-submit" id="signup-submit-btn">Create Account →</button>
+
+        </form>
+
+        <div class="auth-divider">— or —</div>
+
+        <button class="btn-guest" onclick="continueAsGuest()">Continue as Guest</button>
+      </div>
+
+      <!-- Feature: bloomcare-enhancements, AuthUI 7: footer-note -->
+      <p class="auth-footer-note">🔒 Your data is stored locally on your device. We never share your information.</p>
+
+    </main>
+
+  </div>
+
+  <!-- Feature: bloomcare-enhancements, AuthUI 8: toast-notifications -->
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="auth.js"></script>
+  <script>
+    /* ── Tab switcher ── */
+    function switchTab(tab) {
+      var isLogin = tab === 'login';
+      document.getElementById('login-panel').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('signup-panel').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+      document.getElementById('tab-indicator').style.transform = isLogin ? 'translateX(0)' : 'translateX(100%)';
+      document.getElementById('tab-login').setAttribute('aria-selected', isLogin ? 'true' : 'false');
+      document.getElementById('tab-signup').setAttribute('aria-selected', isLogin ? 'false' : 'true');
+    }
+
+    /* ── Eye toggle ── */
+    function toggleEye(inputId, btnId) {
+      var input = document.getElementById(inputId);
+      var btn = document.getElementById(btnId);
+      var isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      btn.textContent = isHidden ? '🙈' : '👁️';
+      btn.setAttribute('aria-pressed', isHidden ? 'true' : 'false');
+    }
+
+    /* ── Password strength ── */
+    function updateStrength(val) {
+      var fill = document.getElementById('strength-fill');
+      var label = document.getElementById('strength-label');
+      var len = val.length;
+      var hasNum = /[0-9]/.test(val);
+      var hasSpecial = /[^a-zA-Z0-9]/.test(val);
+      var width, color, text;
+
+      if (len < 6) {
+        width = '25%'; color = '#ef4444'; text = 'Weak';
+      } else if (len < 8 || (!hasNum && !hasSpecial)) {
+        width = '50%'; color = '#f97316'; text = 'Fair';
+      } else if (len >= 8 && (hasNum || hasSpecial)) {
+        width = '75%'; color = '#f59e0b'; text = 'Good';
+      }
+      if (len >= 10 && hasNum && hasSpecial) {
+        width = '100%'; color = '#22c55e'; text = 'Strong';
+      }
+
+      if (!val) { width = '0%'; color = ''; text = ''; }
+
+      fill.style.width = width;
+      fill.style.background = color;
+      label.textContent = text;
+      label.style.color = color;
+    }
+
+    /* ── Toast ── */
+    function showToast(message, type) {
+      var t = document.createElement('div');
+      t.className = 'toast toast-' + (type || 'info');
+      t.textContent = message;
+      document.getElementById('toast-container').appendChild(t);
+      setTimeout(function() { t.remove(); }, 3000);
+    }
+
+    /* ── Guest mode ── */
+    function continueAsGuest() {
+      localStorage.setItem('currentUser', JSON.stringify({ name: 'Guest', email: '' }));
+      window.location.href = 'dashboard.html';
+    }
+
+    /* ── Login form ── */
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var btn = document.getElementById('login-submit-btn');
+      var email = document.getElementById('login-email').value;
+      var password = document.getElementById('login-password').value;
+      btn.classList.add('loading');
+      setTimeout(function() {
+        btn.classList.remove('loading');
+        loginUser(email, password);
+      }, 600);
+    });
+
+    /* ── Signup form ── */
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var terms = document.getElementById('terms');
+      if (!terms.checked) {
+        showToast('Please agree to the Terms and Privacy Policy.', 'error');
+        return;
+      }
+      var name = document.getElementById('signup-name').value;
+      var email = document.getElementById('signup-email').value;
+      var password = document.getElementById('signup-password').value;
+      var confirm = document.getElementById('signup-confirm').value;
+      var emergencyContact = document.getElementById('signup-emergency').value;
+
+      if (password !== confirm) {
+        var pwErr = document.getElementById('password-error');
+        pwErr.textContent = 'Passwords do not match.';
+        pwErr.style.display = 'block';
+        return;
+      }
+
+      var btn = document.getElementById('signup-submit-btn');
+      btn.classList.add('loading');
+      setTimeout(function() {
+        btn.classList.remove('loading');
+        signupUser(name, email, password, emergencyContact);
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>

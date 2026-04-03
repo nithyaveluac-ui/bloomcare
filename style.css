@@ -1,0 +1,508 @@
+/* BloomCare — Shared Stylesheet */
+
+/* ── Variables ── */
+:root {
+  --color-primary: #e91e8c;
+  --color-primary-dark: #c2177a;
+  --color-primary-light: #f8a8d4;
+  --color-secondary: #9c27b0;
+  --color-bg: #fdf4f9;
+  --color-surface: #ffffff;
+  --color-text: #3d1a2e;
+  --color-text-muted: #7a5068;
+  --color-border: #f0d0e8;
+  --color-error: #c0392b;
+  --color-error-bg: #fdecea;
+  --font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 20px rgba(233, 30, 140, 0.12);
+  --shadow-sm: 0 2px 8px rgba(233, 30, 140, 0.08);
+  --transition: 0.2s ease;
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4 {
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  color: var(--color-primary-dark);
+}
+
+/* ── Auth Layout ── */
+.auth-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+  background: linear-gradient(135deg, #fdf4f9 0%, #f3e8f8 100%);
+}
+
+.auth-card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.auth-logo h1 {
+  font-size: 2rem;
+  color: var(--color-primary);
+  letter-spacing: -0.5px;
+}
+
+.auth-logo p {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* ── Form Elements ── */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(233, 30, 140, 0.12);
+}
+
+.form-group input::placeholder {
+  color: #c0a0b4;
+}
+
+/* ── Inline Errors ── */
+.field-error {
+  display: none;
+  font-size: 0.8rem;
+  color: var(--color-error);
+  margin-top: 5px;
+  padding: 4px 8px;
+  background: var(--color-error-bg);
+  border-radius: 4px;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  background: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+  letter-spacing: 0.3px;
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  box-shadow: 0 4px 14px rgba(233, 30, 140, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ── Auth Footer Link ── */
+.auth-footer {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.auth-footer a {
+  font-weight: 600;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 28px 20px;
+  }
+
+  .auth-logo h1 {
+    font-size: 1.75rem;
+  }
+}
+
+/* ── Breathing Animation ── */
+.breath-circle {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--color-primary-light);
+  border: 3px solid var(--color-primary);
+  margin: 0 auto 12px;
+  transition: transform 4s ease-in-out, background 4s ease-in-out;
+  transform: scale(1);
+}
+
+.breath-circle.breath-inhale {
+  transform: scale(1.6);
+  background: var(--color-primary);
+}
+
+.breath-circle.breath-hold {
+  transform: scale(1.6);
+  background: var(--color-secondary);
+}
+
+.breath-circle.breath-exhale {
+  transform: scale(1);
+  background: var(--color-primary-light);
+}
+
+.breath-label {
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  min-height: 1.6em;
+}
+
+#breathing-animation {
+  text-align: center;
+  padding: 24px 16px;
+}
+
+/* ── Themes ── */
+
+/* Feature: bloomcare-enhancements, Theme 1: lightElegant */
+.theme-lightElegant {
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-primary: #c2177a;
+  --color-primary-dark: #8e0f57;
+  --color-primary-light: #f8bbd0;
+  --color-secondary: #7b1fa2;
+  --color-text: #1a1a2e;
+  --color-text-muted: #6b6b8a;
+  --color-border: #e8d5e8;
+  --shadow: 0 4px 20px rgba(194, 23, 122, 0.08);
+  --shadow-sm: 0 2px 8px rgba(194, 23, 122, 0.08);
+}
+
+/* Feature: bloomcare-enhancements, Theme 2: darkPremium */
+.theme-darkPremium {
+  --color-bg: #0d0d1a;
+  --color-surface: #1a1a2e;
+  --color-primary: #e040fb;
+  --color-primary-dark: #aa00ff;
+  --color-primary-light: #ce93d8;
+  --color-secondary: #7c4dff;
+  --color-text: #f0e6ff;
+  --color-text-muted: #b39ddb;
+  --color-border: #2d2d4e;
+  --color-error: #ff6b6b;
+  --color-error-bg: #2d1a1a;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Feature: bloomcare-enhancements, Theme 3: femininePastel */
+.theme-femininePastel {
+  --color-bg: #fff0f5;
+  --color-surface: #fff8fb;
+  --color-primary: #f06292;
+  --color-primary-dark: #e91e8c;
+  --color-primary-light: #fce4ec;
+  --color-secondary: #f48fb1;
+  --color-text: #4a1942;
+  --color-text-muted: #9c6b8a;
+  --color-border: #fad4e8;
+  --shadow: 0 4px 20px rgba(240, 98, 146, 0.10);
+  --shadow-sm: 0 2px 8px rgba(240, 98, 146, 0.10);
+}
+
+/* Feature: bloomcare-enhancements, Theme 4: natureCalm */
+.theme-natureCalm {
+  --color-bg: #f0f7f0;
+  --color-surface: #ffffff;
+  --color-primary: #388e3c;
+  --color-primary-dark: #1b5e20;
+  --color-primary-light: #c8e6c9;
+  --color-secondary: #8d6e63;
+  --color-text: #1b2e1b;
+  --color-text-muted: #5a7a5a;
+  --color-border: #c8e6c9;
+  --shadow: 0 4px 20px rgba(56, 142, 60, 0.10);
+  --shadow-sm: 0 2px 8px rgba(56, 142, 60, 0.10);
+}
+
+/* Feature: bloomcare-enhancements, StyleUI 1: loading-screen */
+#loading-screen {
+  position: fixed; inset: 0; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 10000; transition: opacity 0.5s ease;
+}
+#loading-screen .ls-logo { font-size: 3rem; margin-bottom: 12px; }
+#loading-screen .ls-title { font-size: 1.5rem; font-weight: 700; color: var(--color-primary); margin-bottom: 20px; }
+.ls-bar { width: 200px; height: 4px; background: var(--color-border); border-radius: 2px; overflow: hidden; }
+.ls-bar-fill { height: 100%; background: var(--color-primary); border-radius: 2px; animation: lsLoad 1.4s ease forwards; }
+@keyframes lsLoad { from { width: 0; } to { width: 100%; } }
+
+/* Feature: bloomcare-enhancements, StyleUI 2: custom-scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-primary-light); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-primary); }
+
+/* Feature: bloomcare-enhancements, StyleUI 3: dashboard-layout */
+.dashboard-wrap { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.dashboard-sidebar {
+  background: var(--color-surface); border-right: 1.5px solid var(--color-border);
+  padding: 24px 16px; display: flex; flex-direction: column; gap: 8px;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.sidebar-logo { font-size: 1.3rem; font-weight: 700; color: var(--color-primary); padding: 8px 12px 20px; }
+.sidebar-link {
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+  border-radius: var(--radius-sm); font-size: 0.875rem; font-weight: 600;
+  color: var(--color-text-muted); text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+}
+.sidebar-link:hover, .sidebar-link.active { background: var(--color-primary-light); color: var(--color-primary); text-decoration: none; }
+.dashboard-main { padding: 32px; background: var(--color-bg); }
+.dashboard-greeting { font-size: 1.5rem; font-weight: 700; color: var(--color-text); margin-bottom: 24px; }
+.dashboard-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 28px; }
+.dashboard-card {
+  background: var(--color-surface); border: 1.5px solid var(--color-border);
+  border-radius: var(--radius); padding: 20px; text-align: center;
+  text-decoration: none; transition: box-shadow var(--transition), transform var(--transition);
+}
+.dashboard-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); text-decoration: none; }
+.dashboard-card .dc-icon { font-size: 2rem; margin-bottom: 8px; }
+.dashboard-card .dc-title { font-size: 0.9rem; font-weight: 700; color: var(--color-text); }
+
+/* Feature: bloomcare-enhancements, StyleUI 4: pregnancy-page */
+.pregnancy-week-display {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+  border-radius: var(--radius); padding: 28px 24px; color: #fff; text-align: center; margin-bottom: 24px;
+}
+.pregnancy-week-display .pw-week { font-size: 3rem; font-weight: 700; line-height: 1; }
+.pregnancy-week-display .pw-label { font-size: 0.9rem; opacity: 0.85; margin-top: 4px; }
+.pregnancy-week-display .pw-size { font-size: 1rem; margin-top: 12px; opacity: 0.95; }
+.pregnancy-timeline { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 24px; }
+.timeline-week {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--color-surface); border: 1.5px solid var(--color-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; color: var(--color-text-muted); cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+.timeline-week.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.timeline-week:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.pregnancy-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pregnancy-info-card {
+  background: var(--color-surface); border: 1.5px solid var(--color-border);
+  border-radius: var(--radius); padding: 18px;
+}
+.pregnancy-info-card h3 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-primary); margin-bottom: 8px; }
+.pregnancy-info-card p { font-size: 0.875rem; color: var(--color-text); line-height: 1.5; }
+
+/* Feature: bloomcare-enhancements, StyleUI 5: period-tracker */
+.period-calendar { background: var(--color-surface); border: 1.5px solid var(--color-border); border-radius: var(--radius); padding: 20px; }
+.cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.cal-nav { background: transparent; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); width: 32px; height: 32px; cursor: pointer; font-size: 1rem; color: var(--color-primary); transition: background var(--transition); }
+.cal-nav:hover { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-dow { text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--color-text-muted); padding: 4px 0; }
+.cal-day { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; border-radius: 50%; margin: 0 auto; transition: background var(--transition); }
+.cal-day.period { background: var(--color-primary); color: #fff; }
+.cal-day.ovulation { background: var(--color-secondary); color: #fff; }
+.cal-day.fertile { background: #d4edda; color: #155724; }
+.cal-day.predicted { background: #fff3cd; color: #856404; border: 2px dashed #f59e0b; }
+.cal-day.today { font-weight: 700; outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.cal-day.other-month { opacity: 0.3; }
+.period-predictions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+.pred-stat { background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius); padding: 14px; }
+.pred-stat .ps-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-primary); margin-bottom: 4px; }
+.pred-stat .ps-value { font-size: 1rem; font-weight: 700; color: var(--color-text); }
+
+/* Feature: bloomcare-enhancements, StyleUI 6: chatbot-widget */
+.chatbot-fab {
+  position: fixed; bottom: 24px; right: 24px; width: 52px; height: 52px;
+  border-radius: 50%; background: var(--color-primary); color: #fff; border: none;
+  font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 14px rgba(233,30,140,0.35);
+  display: flex; align-items: center; justify-content: center; z-index: 9999;
+  transition: background var(--transition), transform var(--transition);
+}
+.chatbot-fab:hover { background: var(--color-primary-dark); transform: scale(1.08); }
+.chatbot-window {
+  position: fixed; bottom: 88px; right: 24px; width: 320px;
+  background: var(--color-surface); border: 1.5px solid var(--color-border);
+  border-radius: var(--radius); box-shadow: var(--shadow); z-index: 9998;
+  display: flex; flex-direction: column; overflow: hidden;
+  max-height: 0; opacity: 0; pointer-events: none;
+  transition: max-height 0.35s ease, opacity 0.25s ease;
+}
+.chatbot-window.open { max-height: 440px; opacity: 1; pointer-events: auto; }
+.chatbot-win-header {
+  background: var(--color-primary); color: #fff; padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; flex-shrink: 0;
+}
+.chatbot-win-header .cw-title { font-weight: 700; font-size: 0.9rem; }
+.chatbot-win-close { background: transparent; border: none; color: #fff; font-size: 1.1rem; cursor: pointer; opacity: 0.85; }
+.chatbot-win-close:hover { opacity: 1; }
+.chatbot-win-messages {
+  flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column;
+  gap: 8px; background: var(--color-bg); min-height: 160px; max-height: 260px;
+}
+.chatbot-win-input { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--color-border); background: var(--color-surface); flex-shrink: 0; }
+.chatbot-win-input input { flex: 1; padding: 8px 12px; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); font-family: var(--font-family); font-size: 0.875rem; outline: none; }
+.chatbot-win-input input:focus { border-color: var(--color-primary); }
+.chatbot-win-input button { padding: 8px 14px; background: var(--color-primary); color: #fff; border: none; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; }
+
+/* Feature: bloomcare-enhancements, StyleUI 7: theme-switcher */
+.theme-fab {
+  position: fixed; bottom: 88px; left: 24px; width: 44px; height: 44px;
+  border-radius: 50%; background: var(--color-surface); border: 1.5px solid var(--color-border);
+  font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow-sm); z-index: 998;
+  display: flex; align-items: center; justify-content: center;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.theme-fab:hover { box-shadow: var(--shadow); transform: scale(1.08); }
+.theme-panel {
+  position: fixed; bottom: 144px; left: 24px; width: 260px;
+  background: var(--color-surface); border: 1.5px solid var(--color-border);
+  border-radius: var(--radius); box-shadow: var(--shadow); z-index: 997; padding: 16px;
+  display: none;
+}
+.theme-panel.open { display: block; }
+.theme-panel h3 { font-size: 0.85rem; font-weight: 700; color: var(--color-text); margin-bottom: 12px; }
+.theme-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-card {
+  border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); padding: 10px;
+  cursor: pointer; text-align: center; font-size: 0.78rem; font-weight: 600;
+  color: var(--color-text); transition: border-color var(--transition), background var(--transition);
+}
+.theme-card:hover, .theme-card.active { border-color: var(--color-primary); background: var(--color-primary-light); }
+.theme-swatch { width: 24px; height: 24px; border-radius: 50%; margin: 0 auto 6px; }
+
+/* Feature: bloomcare-enhancements, StyleUI 8: sos-emergency */
+.sos-fab {
+  position: fixed; bottom: 24px; left: 24px; width: 52px; height: 52px;
+  border-radius: 50%; background: #ef4444; color: #fff; border: none;
+  font-size: 1.3rem; cursor: pointer; z-index: 9997;
+  box-shadow: 0 4px 16px rgba(239,68,68,0.4);
+  display: flex; align-items: center; justify-content: center;
+  transition: background var(--transition), transform var(--transition);
+}
+.sos-fab:hover { background: #dc2626; transform: scale(1.08); }
+.sos-pulse {
+  position: fixed; bottom: 24px; left: 24px; width: 52px; height: 52px;
+  border-radius: 50%; border: 2px solid #ef4444; z-index: 9996;
+  animation: sosPulse 2s ease-out infinite; pointer-events: none;
+}
+@keyframes sosPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+.sos-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9995;
+  display: none; align-items: center; justify-content: center;
+}
+.sos-overlay.open { display: flex; }
+.sos-modal {
+  background: var(--color-surface); border-radius: var(--radius);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3); padding: 32px 28px;
+  width: min(400px, 92vw); text-align: center;
+}
+.sos-modal h2 { font-size: 1.3rem; color: #ef4444; margin-bottom: 8px; }
+.sos-modal p { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 20px; }
+.sos-actions { display: flex; flex-direction: column; gap: 10px; }
+.sos-btn {
+  padding: 13px; border: none; border-radius: var(--radius-sm); font-family: var(--font-family);
+  font-size: 1rem; font-weight: 700; cursor: pointer;
+  transition: background var(--transition), box-shadow var(--transition);
+}
+.sos-btn-contact { background: var(--color-primary); color: #fff; }
+.sos-btn-contact:hover { background: var(--color-primary-dark); box-shadow: 0 4px 14px rgba(233,30,140,0.35); }
+.sos-btn-112 { background: #ef4444; color: #fff; }
+.sos-btn-112:hover { background: #dc2626; box-shadow: 0 4px 14px rgba(239,68,68,0.35); }
+.sos-btn-cancel { background: transparent; color: var(--color-text-muted); border: 1.5px solid var(--color-border); }
+.sos-btn-cancel:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+/* Feature: bloomcare-enhancements, StyleUI 9: responsive-additions */
+@media (max-width: 768px) {
+  .dashboard-wrap { grid-template-columns: 1fr; }
+  .dashboard-sidebar { display: none; }
+  .dashboard-main { padding: 20px 16px; }
+  .pregnancy-info-grid { grid-template-columns: 1fr; }
+  .period-predictions { grid-template-columns: 1fr; }
+  .chatbot-window { width: calc(100vw - 32px); right: 16px; }
+  .theme-panel { left: 16px; width: calc(100vw - 32px); }
+  .sos-fab { bottom: 20px; left: 16px; }
+  .sos-pulse { bottom: 20px; left: 16px; }
+}
+
+/* ============================================================
+   Feature: bloomcare-enhancements, StyleUI 10: floating-button-layout
+   Canonical rules now live in bloomcare-ds.css (appended block).
+   This comment is kept for traceability only.
+============================================================ */

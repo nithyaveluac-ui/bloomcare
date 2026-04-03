@@ -1,0 +1,12 @@
+{
+  "name": "bloomcare",
+  "version": "1.0.0",
+  "description": "BloomCare property-based tests",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node bloomcare.test.js"
+  },
+  "dependencies": {
+    "fast-check": "^3.23.2"
+  }
+}

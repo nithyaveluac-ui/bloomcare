@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Period Tracker — BloomCare</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="bloomcare-ds.css" />
+  <style>
+    /* ── Page shell ── */
+    .page-wrap { min-height: 100vh; background: var(--color-bg); display: flex; flex-direction: column; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 1: notification-banner ── */
+    .notification-banner {
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: #fff; padding: 10px 24px; display: flex; align-items: center;
+      justify-content: space-between; font-size: 0.875rem; font-weight: 500; gap: 12px;
+    }
+    .notification-banner .banner-text { flex: 1; }
+    .notification-banner .banner-close {
+      background: transparent; border: none; color: #fff; font-size: 1.2rem;
+      cursor: pointer; line-height: 1; padding: 0 4px; opacity: 0.85;
+      transition: opacity var(--transition);
+    }
+    .notification-banner .banner-close:hover { opacity: 1; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 2: header ── */
+    .page-header {
+      background: var(--color-surface); border-bottom: 1.5px solid var(--color-border);
+      padding: 16px 24px; display: flex; align-items: center;
+      justify-content: space-between; box-shadow: var(--shadow-sm);
+    }
+    .page-header .logo { font-size: 1.5rem; font-weight: 700; color: var(--color-primary); text-decoration: none; }
+    .btn-logout {
+      padding: 8px 18px; background: transparent; color: var(--color-primary);
+      border: 1.5px solid var(--color-primary); border-radius: var(--radius-sm);
+      font-family: var(--font-family); font-size: 0.875rem; font-weight: 600;
+      cursor: pointer; transition: background var(--transition), color var(--transition);
+    }
+    .btn-logout:hover { background: var(--color-primary); color: #fff; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 3: navbar ── */
+    .page-nav {
+      background: var(--color-surface); border-bottom: 1px solid var(--color-border);
+      padding: 0 24px; display: flex; align-items: center; gap: 4px; overflow-x: auto;
+    }
+    .nav-link {
+      display: inline-block; padding: 12px 16px; font-size: 0.875rem; font-weight: 600;
+      color: var(--color-text-muted); text-decoration: none;
+      border-bottom: 2.5px solid transparent; white-space: nowrap;
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .nav-link:hover { color: var(--color-primary); text-decoration: none; }
+    .nav-link.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+
+    /* ── Main ── */
+    .page-main { flex: 1; padding: 40px 24px; max-width: 1100px; margin: 0 auto; width: 100%; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 4: hero ── */
+    .page-hero { text-align: center; margin-bottom: 36px; }
+    .page-hero .hero-icon { font-size: 3rem; line-height: 1; margin-bottom: 12px; animation: heroFadeSlideUp 0.6s ease both; animation-delay: 0.05s; }
+    .page-hero h1 { font-size: 2rem; color: var(--color-text); margin-bottom: 8px; animation: heroFadeSlideUp 0.6s ease both; animation-delay: 0.18s; }
+    .page-hero p { color: var(--color-text-muted); font-size: 1rem; max-width: 520px; margin: 0 auto; animation: heroFadeSlideUp 0.6s ease both; animation-delay: 0.3s; }
+    @keyframes heroFadeSlideUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 5: two-column-layout ── */
+    .period-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+
+    /* ── Shared card ── */
+    .input-card {
+      background: var(--color-surface); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); border: 1.5px solid var(--color-border);
+      padding: 24px; margin-bottom: 24px;
+    }
+    .input-card h2 { font-size: 1.1rem; color: var(--color-text); margin-bottom: 18px; }
+    .input-card:focus-within { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(233,30,140,0.12), var(--shadow-sm); }
+
+    .btn-submit {
+      padding: 12px 24px; background: var(--color-primary); color: #fff; border: none;
+      border-radius: var(--radius-sm); font-family: var(--font-family); font-size: 1rem;
+      font-weight: 600; cursor: pointer; width: 100%;
+      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+    .btn-submit:hover { background: var(--color-primary-dark); box-shadow: 0 4px 14px rgba(233,30,140,0.35); transform: translateY(-1px); }
+    .btn-submit:active { transform: translateY(0); }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.875rem; font-weight: 600; color: var(--color-text); margin-bottom: 6px; }
+    .form-group input[type="date"], .form-group input[type="number"] {
+      width: 100%; padding: 11px 14px; border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm); font-family: var(--font-family); font-size: 1rem;
+      color: var(--color-text); background: var(--color-surface); outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-group input:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(233,30,140,0.12); }
+    .field-error { display: none; font-size: 0.8rem; color: var(--color-error); margin-top: 5px; padding: 4px 8px; background: var(--color-error-bg); border-radius: 4px; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 6: calendar-card ── */
+    .calendar-card { background: var(--color-surface); border-radius: var(--radius); box-shadow: var(--shadow-sm); border: 1.5px solid var(--color-border); padding: 20px; margin-bottom: 24px; }
+    .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .cal-header h3 { font-size: 1rem; font-weight: 700; color: var(--color-text); }
+    .cal-nav-btn { background: transparent; border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); width: 32px; height: 32px; cursor: pointer; font-size: 1rem; color: var(--color-primary); display: flex; align-items: center; justify-content: center; transition: background var(--transition), color var(--transition); }
+    .cal-nav-btn:hover { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .cal-dow { text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--color-text-muted); padding: 4px 0; text-transform: uppercase; }
+    .cal-day { width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; border-radius: 50%; cursor: default; margin: 0 auto; transition: background var(--transition); }
+    .cal-day.other-month { opacity: 0.3; }
+    .cal-day.today { font-weight: 700; outline: 2px solid var(--color-primary); outline-offset: 1px; }
+    .cal-day.period { background: var(--color-primary); color: #fff; border-radius: 50%; }
+    .cal-day.ovulation { background: var(--color-secondary); color: #fff; border-radius: 50%; }
+    /* Feature: bloomcare-enhancements, PeriodCalendarUI 1: fertile-green-highlight */
+    .cal-day.fertile { background: #d4edda; color: #155724; border-radius: 50%; }
+    /* Feature: bloomcare-enhancements, PeriodCalendarUI 2: predicted-orange-highlight */
+    .cal-day.predicted { background: #fff3cd; color: #856404; border: 2px dashed #f59e0b; border-radius: 50%; }
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 0.75rem; color: var(--color-text-muted); }
+    .cal-legend span { display: flex; align-items: center; gap: 4px; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 7: cycle-logging-form ── */
+    .flow-btn-group { display: flex; gap: 8px; margin-top: 6px; }
+    .flow-btn {
+      flex: 1; padding: 9px 8px; background: var(--color-bg); border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm); font-family: var(--font-family); font-size: 0.82rem;
+      font-weight: 600; color: var(--color-text); cursor: pointer; text-align: center;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .flow-btn.selected { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 8: predictions-section ── */
+    .predictions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pred-card { background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius); padding: 16px 14px; }
+    .pred-card .rc-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-primary); margin-bottom: 6px; }
+    .pred-card .rc-value { font-size: 1rem; font-weight: 700; color: var(--color-text); }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 9: cycle-history ── */
+    .history-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .history-item { display: flex; align-items: center; justify-content: space-between; background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 0.85rem; }
+    .history-item .hi-dates { font-weight: 600; color: var(--color-text); }
+    .history-item .hi-flow { font-size: 0.75rem; color: var(--color-text-muted); margin-top: 2px; }
+    .history-item .hi-delete { background: transparent; border: none; cursor: pointer; font-size: 1rem; color: var(--color-text-muted); transition: color var(--transition); padding: 4px; }
+    .history-item .hi-delete:hover { color: var(--color-error); }
+    .history-empty { color: var(--color-text-muted); font-size: 0.875rem; text-align: center; padding: 16px 0; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 10: mood-tracker ── */
+    .mood-btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .mood-btn {
+      width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--color-border);
+      background: var(--color-bg); font-size: 1.5rem; cursor: pointer; display: flex;
+      align-items: center; justify-content: center;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .mood-btn:hover { transform: scale(1.12); border-color: var(--color-primary); }
+    .mood-btn.selected { border-color: var(--color-primary); background: rgba(233,30,140,0.08); }
+    .mood-feedback { font-size: 0.85rem; color: var(--color-text-muted); min-height: 1.4em; line-height: 1.5; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 11: tips-section ── */
+    .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @keyframes tipFadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .tip-card {
+      background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius);
+      padding: 16px 14px; animation: tipFadeUp 0.5s ease both;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tip-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(233,30,140,0.15); }
+    .tip-card:nth-child(1) { animation-delay: 0ms; }
+    .tip-card:nth-child(2) { animation-delay: 80ms; }
+    .tip-card:nth-child(3) { animation-delay: 160ms; }
+    .tip-card:nth-child(4) { animation-delay: 240ms; }
+    .tip-card:nth-child(5) { animation-delay: 320ms; }
+    .tip-card:nth-child(6) { animation-delay: 400ms; }
+    .tip-card .tip-icon { font-size: 1.4rem; margin-bottom: 6px; }
+    .tip-card .tip-title { font-size: 0.85rem; font-weight: 700; color: var(--color-text); margin-bottom: 4px; }
+    .tip-card .tip-desc { font-size: 0.75rem; color: var(--color-text-muted); line-height: 1.4; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 12: chatbot-panel ── */
+    .chatbot-card { background: var(--color-surface); border-radius: var(--radius); box-shadow: var(--shadow-sm); border: 1.5px solid var(--color-border); padding: 24px; margin-bottom: 28px; }
+    .chatbot-card h2 { font-size: 1.1rem; color: var(--color-text); margin-bottom: 6px; }
+    .chatbot-card .chatbot-subtitle { font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 16px; }
+    .chatbot-messages { background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius-sm); padding: 14px; min-height: 120px; max-height: 240px; overflow-y: auto; margin-bottom: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .chat-msg { padding: 8px 12px; border-radius: var(--radius-sm); font-size: 0.875rem; line-height: 1.5; max-width: 90%; }
+    .chat-msg.bot { background: var(--color-primary-light); color: var(--color-text); align-self: flex-start; }
+    .chat-msg.user { background: var(--color-primary); color: #fff; align-self: flex-end; }
+    .chatbot-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-btn { padding: 7px 14px; background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: 20px; font-family: var(--font-family); font-size: 0.8rem; font-weight: 600; color: var(--color-text); cursor: pointer; transition: background var(--transition), border-color var(--transition), color var(--transition); }
+    .preset-btn:hover { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+    /* ── Feature: bloomcare-enhancements, PeriodUI 13: floating-action-button ── */
+    .fab-top { position: fixed; bottom: 28px; left: 24px; width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%); color: #fff; font-size: 1.25rem; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(233,30,140,0.38); transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease; opacity: 0; pointer-events: none; z-index: 999; }
+    .fab-top.fab-visible { opacity: 1; pointer-events: auto; }
+    .fab-top:hover { transform: translateY(-3px) scale(1.08); box-shadow: 0 8px 24px rgba(233,30,140,0.45); }
+    .fab-top:active { transform: scale(0.95); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .page-main { padding: 28px 16px; }
+      .period-layout { grid-template-columns: 1fr; }
+      .predictions-grid { grid-template-columns: 1fr 1fr; }
+      .page-hero h1 { font-size: 1.5rem; }
+      .page-nav { padding: 0 12px; }
+      .fab-top { bottom: 20px; left: 16px; width: 42px; height: 42px; font-size: 1.1rem; }
+    }
+    @media (max-width: 480px) {
+      .predictions-grid { grid-template-columns: 1fr; }
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="page-wrap">
+
+<!-- DS Navbar -->
+<nav class="ds-nav" id="ds-nav">
+  <a href="index.html" class="ds-nav__logo"><div class="ds-nav__logo-icon">🌸</div>BloomCare</a>
+  <ul class="ds-nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="pregnancy.html">Pregnancy</a></li>
+    <li><a href="period.html" class="active">Period Tracker</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="stories.html">Stories</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+    <button class="ds-nav__hamburger" id="ds-hamburger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ds-nav__mobile" id="ds-mobile">
+  <a href="index.html">🏠 Home</a>
+  <a href="dashboard.html">📊 Dashboard</a>
+  <a href="pregnancy.html">🤰 Pregnancy</a>
+  <a href="period.html">📅 Period Tracker</a>
+  <a href="nutrition.html">🥗 Nutrition</a>
+  <a href="wellness.html">🧘 Wellness</a>
+  <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+</div>
+
+<main class="page-main" style="padding-top:88px;">
+
+  <!-- Hero -->
+  <section class="page-hero">
+  </section>
+
+  <!-- Feature: bloomcare-enhancements, PeriodUI 5: two-column-layout -->
+  <div class="period-layout">
+
+    <!-- ── Left column ── -->
+    <div>
+
+      <!-- Feature: bloomcare-enhancements, PeriodUI 6: calendar-card -->
+      <div class="calendar-card">
+        <div class="cal-header">
+          <button class="cal-nav-btn" type="button" id="cal-prev" aria-label="Previous month">&#8592;</button>
+          <h3 id="cal-heading">Month Year</h3>
+          <button class="cal-nav-btn" type="button" id="cal-next" aria-label="Next month">&#8594;</button>
+        </div>
+        <div class="cal-grid" id="cal-grid">
+          <div class="cal-dow">Su</div>
+          <div class="cal-dow">Mo</div>
+          <div class="cal-dow">Tu</div>
+          <div class="cal-dow">We</div>
+          <div class="cal-dow">Th</div>
+          <div class="cal-dow">Fr</div>
+          <div class="cal-dow">Sa</div>
+          <span>🔴 Period</span>
+          <span>🟣 Ovulation</span>
+          <span>🟢 Fertile</span>
+          <span>🟠 Predicted</span>>
+          <span>🌸 Fertile</span>
+          <span>⬜ Predicted</span>
+        </div>
+      </div>
+
+      <!-- Feature: bloomcare-enhancements, PeriodUI 10: mood-tracker -->
+      <div class="input-card">
+        <h2>💭 How Are You Feeling?</h2>
+        <div class="mood-btn-row" role="group" aria-label="Mood selector">
+          <button class="mood-btn" type="button" data-mood="happy" onclick="selectMood('happy')" aria-label="Happy">😊</button>
+          <button class="mood-btn" type="button" data-mood="sad" onclick="selectMood('sad')" aria-label="Sad">😔</button>
+          <button class="mood-btn" type="button" data-mood="irritable" onclick="selectMood('irritable')" aria-label="Irritable">😤</button>
+          <button class="mood-btn" type="button" data-mood="tired" onclick="selectMood('tired')" aria-label="Tired">😴</button>
+          <button class="mood-btn" type="button" data-mood="anxious" onclick="selectMood('anxious')" aria-label="Anxious">😰</button>
+          <button class="mood-btn" type="button" data-mood="calm" onclick="selectMood('calm')" aria-label="Calm">🤗</button>
+        </div>
+        <p class="mood-feedback" id="mood-feedback" aria-live="polite"></p>
+      </div>
+
+      <!-- Feature: bloomcare-enhancements, PeriodUI 11: tips-section -->
+      <div class="input-card">
+        <h2>💡 Period Wellness Tips</h2>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-icon">🔥</div>
+            <div class="tip-title">Heat Therapy</div>
+            <div class="tip-desc">Apply a heating pad to ease cramps</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">🧘</div>
+            <div class="tip-title">Gentle Yoga</div>
+            <div class="tip-desc">Child's Pose and Supine Twist relieve pelvic tension</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">💧</div>
+            <div class="tip-title">Hydration</div>
+            <div class="tip-desc">Drink 8–10 glasses of water to reduce bloating</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">🥩</div>
+            <div class="tip-title">Iron-Rich Foods</div>
+            <div class="tip-desc">Replenish iron with spinach, lentils, and lean meat</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">😴</div>
+            <div class="tip-title">Rest</div>
+            <div class="tip-desc">Prioritise sleep to support hormone balance</div>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">🍫</div>
+            <div class="tip-title">Dark Chocolate</div>
+            <div class="tip-desc">Magnesium in dark chocolate eases cramps</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.left-column -->
+
+    <!-- ── Right column ── -->
+    <div>
+
+      <!-- Feature: bloomcare-enhancements, PeriodUI 7: cycle-logging-form -->
+      <div class="input-card">
+        <h2>📝 Log Your Cycle</h2>
+        <div class="form-group">
+          <label for="cycle-start">Start Date</label>
+          <input type="date" id="cycle-start" aria-describedby="cycle-log-error" />
+        </div>
+        <div class="form-group">
+          <label for="cycle-end">End Date</label>
+          <input type="date" id="cycle-end" aria-describedby="cycle-log-error" />
+        </div>
+        <div class="form-group">
+          <label>Flow Intensity</label>
+          <select id="flow-select" style="display:none" aria-hidden="true">
+            <option value="light">Light</option>
+            <option value="medium">Medium</option>
+            <option value="heavy">Heavy</option>
+          </select>
+          <div class="flow-btn-group" role="group" aria-label="Flow intensity">
+            <button type="button" class="flow-btn" data-flow="light" onclick="selectFlow(this)">💧 Light</button>
+            <button type="button" class="flow-btn" data-flow="medium" onclick="selectFlow(this)">🌊 Medium</button>
+            <button type="button" class="flow-btn" data-flow="heavy" onclick="selectFlow(this)">🌧️ Heavy</button>
+          </div>
+        </div>
+        <p id="cycle-log-error" class="field-error" role="alert"></p>
+        <button type="button" class="btn-submit" onclick="saveCycleEntry()">Save Cycle</button>
+      </div>
+
+      <!-- Feature: bloomcare-enhancements, PeriodUI 8: predictions-section -->
+      <div class="input-card">
+        <h2>📊 Predictions</h2>
+        <div class="predictions-grid" id="predictions-grid">
+          <div class="pred-card">
+            <div class="rc-label">Next Period</div>
+            <div class="rc-value" id="pred-next-period">—</div>
+          </div>
+          <div class="pred-card">
+            <div class="rc-label">Ovulation Day</div>
+            <div class="rc-value" id="pred-ovulation">—</div>
+          </div>
+          <div class="pred-card">
+            <div class="rc-label">Fertile Window</div>
+            <div class="rc-value" id="pred-fertile">—</div>
+          </div>
+          <div class="pred-card">
+            <div class="rc-label">Avg Cycle Length</div>
+            <div class="rc-value" id="pred-avg-cycle">28 days</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature: bloomcare-enhancements, PeriodUI 9: cycle-history -->
+      <div class="input-card">
+        <h2>📋 Cycle History</h2>
+        <ul class="history-list" id="history-list">
+          <li class="history-empty">No cycles logged yet.</li>
+        </ul>
+      </div>
+
+    </div><!-- /.right-column -->
+
+  </div><!-- /.period-layout -->
+
+  <!-- Feature: bloomcare-enhancements, PeriodUI 12: chatbot-panel -->
+  <div class="chatbot-card">
+    <h2>💬 Period Health Q&amp;A</h2>
+    <p class="chatbot-subtitle">Select a question to get instant guidance.</p>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="chat-msg bot">👋 Hi! I'm your BloomCare period health assistant. Tap a question below to get started.</div>
+    </div>
+    <div class="chatbot-presets" id="chatbot-presets">
+      <button class="preset-btn" type="button" onclick="chatAnswer('cramps')">💊 How can I manage cramps?</button>
+      <button class="preset-btn" type="button" onclick="chatAnswer('cycle_length')">🩸 What's a normal cycle length?</button>
+      <button class="preset-btn" type="button" onclick="chatAnswer('irregular')">🌡️ What causes irregular periods?</button>
+      <button class="preset-btn" type="button" onclick="chatAnswer('yoga_pms')">🧘 Can yoga help with PMS?</button>
+      <button class="preset-btn" type="button" onclick="chatAnswer('fatigue')">💤 Why am I so tired during my period?</button>
+    </div>
+  </div>
+
+</main>
+
+<script src="auth.js"></script>
+<script src="script.js"></script>
+<script src="ai-ch
+<script src="auth.js"></script>
+<script src="script.js"></script>
+<script src="ai-chat.js"></script>
+<script>
+  /* ── 1. Session & emergency ── */
+  checkSession();
+  initEmergencyButton();
+
+  /* ── 2. Calendar ── */
+  var MS_PER_DAY = 86400000;
+  var calYear, calMonth;
+
+  var MONTH_NAMES = ['January','February','March','April','May','June',
+    'July','August','September','October','November','December'];
+
+  function renderCalendar(year, month) {
+    calYear = year;
+    calMonth = month;
+    document.getElementById('cal-heading').textContent = MONTH_NAMES[month] + ' ' + year;
+
+    var history = loadCycleHistory();
+    var today = new Date();
+    today.setHours(0,0,0,0);
+
+    /* Build sets of highlighted dates */
+    var periodDays = new Set();
+    var ovulationDays = new Set();
+    var fertileDays = new Set();
+    var predictedDays = new Set();
+
+    history.forEach(function(entry) {
+      if (!entry.start) return;
+      var startParts = entry.start.split('-');
+      var start = new Date(+startParts[0], +startParts[1]-1, +startParts[2]);
+      var end = entry.end ? (function(){ var p=entry.end.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); })() : start;
+      /* Mark period days */
+      for (var d = new Date(start); d <= end; d = new Date(d.getTime() + MS_PER_DAY)) {
+        periodDays.add(d.toISOString().slice(0,10));
+      }
+    });
+
+    /* Predictions from last entry */
+    var avgLen = computeAvgCycleLength(history);
+    if (history.length > 0) {
+      var last = history[history.length - 1];
+      var lastParts = last.start.split('-');
+      var lastStart = new Date(+lastParts[0], +lastParts[1]-1, +lastParts[2]);
+      var nextPeriodDate = new Date(lastStart.getTime() + avgLen * MS_PER_DAY);
+      var ovulationDate = new Date(nextPeriodDate.getTime() - 14 * MS_PER_DAY);
+      var fertileStart = new Date(ovulationDate.getTime() - 5 * MS_PER_DAY);
+      var fertileEnd = new Date(ovulationDate.getTime() + MS_PER_DAY);
+
+      /* Predicted next period (3 days) */
+      for (var i = 0; i < 3; i++) {
+        predictedDays.add(new Date(nextPeriodDate.getTime() + i * MS_PER_DAY).toISOString().slice(0,10));
+      }
+      ovulationDays.add(ovulationDate.toISOString().slice(0,10));
+      for (var fd = new Date(fertileStart); fd <= fertileEnd; fd = new Date(fd.getTime() + MS_PER_DAY)) {
+        fertileDays.add(fd.toISOString().slice(0,10));
+      }
+    }
+
+    /* Build grid */
+    var firstDay = new Date(year, month, 1).getDay(); /* 0=Sun */
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var daysInPrevMonth = new Date(year, month, 0).getDate();
+
+    /* Remove old day cells (keep DOW headers = first 7 children) */
+    var grid = document.getElementById('cal-grid');
+    while (grid.children.length > 7) {
+      grid.removeChild(grid.lastChild);
+    }
+
+    /* 42 cells */
+    for (var cell = 0; cell < 42; cell++) {
+      var dayNum, isOtherMonth = false, dateStr;
+      if (cell < firstDay) {
+        dayNum = daysInPrevMonth - firstDay + cell + 1;
+        isOtherMonth = true;
+        var prevMonth = month === 0 ? 11 : month - 1;
+        var prevYear = month === 0 ? year - 1 : year;
+        dateStr = prevYear + '-' + String(prevMonth+1).padStart(2,'0') + '-' + String(dayNum).padStart(2,'0');
+      } else if (cell - firstDay < daysInMonth) {
+        dayNum = cell - firstDay + 1;
+        dateStr = year + '-' + String(month+1).padStart(2,'0') + '-' + String(dayNum).padStart(2,'0');
+      } else {
+        dayNum = cell - firstDay - daysInMonth + 1;
+        isOtherMonth = true;
+        var nextMonth = month === 11 ? 0 : month + 1;
+        var nextYear = month === 11 ? year + 1 : year;
+        dateStr = nextYear + '-' + String(nextMonth+1).padStart(2,'0') + '-' + String(dayNum).padStart(2,'0');
+      }
+
+      var div = document.createElement('div');
+      div.className = 'cal-day';
+      div.textContent = dayNum;
+      if (isOtherMonth) div.classList.add('other-month');
+
+      var cellDate = new Date(dateStr + 'T00:00:00');
+      if (cellDate.getTime() === today.getTime()) div.classList.add('today');
+
+      if (periodDays.has(dateStr)) {
+        div.classList.add('period');
+      } else if (ovulationDays.has(dateStr)) {
+        div.classList.add('ovulation');
+      } else if (fertileDays.has(dateStr)) {
+        div.classList.add('fertile');
+      } else if (predictedDays.has(dateStr)) {
+        div.classList.add('predicted');
+      }
+
+      grid.appendChild(div);
+    }
+  }
+
+  document.getElementById('cal-prev').addEventListener('click', function() {
+    calMonth--;
+    if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendar(calYear, calMonth);
+  });
+
+  document.getElementById('cal-next').addEventListener('click', function() {
+    calMonth++;
+    if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar(calYear, calMonth);
+  });
+
+  /* ── 3. Cycle logging ── */
+  var selectedFlow = 'medium';
+
+  function selectFlow(btn) {
+    document.querySelectorAll('.flow-btn').forEach(function(b) { b.classList.remove('selected'); });
+    btn.classList.add('selected');
+    selectedFlow = btn.dataset.flow;
+    document.getElementById('flow-select').value = selectedFlow;
+  }
+
+  /* Pre-select medium on load */
+  (function() {
+    var medBtn = document.querySelector('.flow-btn[data-flow="medium"]');
+    if (medBtn) { medBtn.classList.add('selected'); }
+  })();
+
+  function loadCycleHistory() {
+    try {
+      return JSON.parse(localStorage.getItem('cycleHistory') || '[]');
+    } catch(e) { return []; }
+  }
+
+  function saveCycleEntry() {
+    var errorEl = document.getElementById('cycle-log-error');
+    errorEl.textContent = '';
+    errorEl.style.display = 'none';
+
+    var startVal = document.getElementById('cycle-start').value;
+    var endVal = document.getElementById('cycle-end').value;
+
+    if (!startVal) {
+      errorEl.textContent = 'Please select a start date.';
+      errorEl.style.display = 'block';
+      return;
+    }
+
+    var history = loadCycleHistory();
+
+    /* Compute cycle length from previous entry */
+    var cycleLength = 28;
+    if (history.length > 0) {
+      var prev = history[history.length - 1];
+      if (prev.start) {
+        var prevParts = prev.start.split('-');
+        var prevDate = new Date(+prevParts[0], +prevParts[1]-1, +prevParts[2]);
+        var curParts = startVal.split('-');
+        var curDate = new Date(+curParts[0], +curParts[1]-1, +curParts[2]);
+        var diff = Math.round((curDate - prevDate) / MS_PER_DAY);
+        if (diff > 0) cycleLength = diff;
+      }
+    }
+
+    history.push({ start: startVal, end: endVal || startVal, flow: selectedFlow, cycleLength: cycleLength });
+    localStorage.setItem('cycleHistory', JSON.stringify(history));
+
+    /* Keep backward-compat periodData */
+    saveCycleData(startVal, cycleLength);
+
+    renderHistory();
+    renderPredictions();
+    renderCalendar(calYear, calMonth);
+
+    /* Clear inputs */
+    document.getElementById('cycle-start').value = '';
+    document.getElementById('cycle-end').value = '';
+  }
+
+  function renderHistory() {
+    var history = loadCycleHistory();
+    var list = document.getElementById('history-list');
+    list.innerHTML = '';
+
+    if (history.length === 0) {
+      list.innerHTML = '<li class="history-empty">No cycles logged yet.</li>';
+      return;
+    }
+
+    history.slice().reverse().forEach(function(entry, idx) {
+      var realIdx = history.length - 1 - idx;
+      var li = document.createElement('li');
+      li.className = 'history-item';
+      var flowLabel = entry.flow ? (entry.flow.charAt(0).toUpperCase() + entry.flow.slice(1)) : 'Medium';
+      li.innerHTML =
+        '<div>' +
+          '<div class="hi-dates">' + entry.start + (entry.end && entry.end !== entry.start ? ' → ' + entry.end : '') + '</div>' +
+          '<div class="hi-flow">Flow: ' + flowLabel + ' · Cycle: ' + (entry.cycleLength || 28) + ' days</div>' +
+        '</div>' +
+        '<button class="hi-delete" type="button" aria-label="Delete cycle entry" onclick="deleteCycleEntry(' + realIdx + ')">🗑️</button>';
+      list.appendChild(li);
+    });
+  }
+
+  function deleteCycleEntry(idx) {
+    var history = loadCycleHistory();
+    history.splice(idx, 1);
+    localStorage.setItem('cycleHistory', JSON.stringify(history));
+    renderHistory();
+    renderPredictions();
+    renderCalendar(calYear, calMonth);
+  }
+
+  /* ── 4. Predictions ── */
+  function computeAvgCycleLength(history) {
+    if (!history || history.length === 0) return 28;
+    var lengths = history.map(function(e) { return e.cycleLength || 28; });
+    return Math.round(lengths.reduce(function(a,b){ return a+b; }, 0) / lengths.length);
+  }
+
+  function renderPredictions() {
+    var history = loadCycleHistory();
+    var avgLen = computeAvgCycleLength(history);
+    document.getElementById('pred-avg-cycle').textContent = avgLen + ' days';
+
+    if (history.length === 0) {
+      document.getElementById('pred-next-period').textContent = '—';
+      document.getElementById('pred-ovulation').textContent = '—';
+      document.getElementById('pred-fertile').textContent = '—';
+      return;
+    }
+
+    var last = history[history.length - 1];
+    var parts = last.start.split('-');
+    var lastStart = new Date(+parts[0], +parts[1]-1, +parts[2]);
+
+    var nextPeriod = new Date(lastStart.getTime() + avgLen * MS_PER_DAY);
+    var ovulation = new Date(nextPeriod.getTime() - 14 * MS_PER_DAY);
+    var fertileStart = new Date(ovulation.getTime() - 5 * MS_PER_DAY);
+    var fertileEnd = new Date(ovulation.getTime() + MS_PER_DAY);
+
+    document.getElementById('pred-next-period').textContent = formatDate(nextPeriod);
+    document.getElementById('pred-ovulation').textContent = formatDate(ovulation);
+    document.getElementById('pred-fertile').textContent = formatDate(fertileStart) + ' – ' + formatDate(fertileEnd);
+  }
+
+  /* ── 5. Mood tracker ── */
+  var MOOD_FEEDBACK = {
+    happy: 'Great to hear you\'re feeling happy! Your hormones are likely in a balanced phase.',
+    sad: 'Feeling sad is common during the luteal phase. Be gentle with yourself and reach out if needed.',
+    irritable: 'Feeling irritable is common during your luteal phase. Try some gentle movement or journaling.',
+    tired: 'Fatigue is very normal during menstruation. Rest, iron-rich foods, and hydration can help.',
+    anxious: 'Anxiety can spike before your period. Deep breathing and reducing caffeine may help.',
+    calm: 'Feeling calm is wonderful! You may be in your follicular or ovulatory phase.'
+  };
+
+  function selectMood(key) {
+    document.querySelectorAll('.mood-btn').forEach(function(b) { b.classList.remove('selected'); });
+    var btn = document.querySelector('.mood-btn[data-mood="' + key + '"]');
+    if (btn) btn.classList.add('selected');
+    document.getElementById('mood-feedback').textContent = MOOD_FEEDBACK[key] || '';
+    try { localStorage.setItem('periodMood', key); } catch(e) {}
+  }
+
+  /* Restore mood on load */
+  (function() {
+    try {
+      var saved = localStorage.getItem('periodMood');
+      if (saved && MOOD_FEEDBACK[saved]) selectMood(saved);
+    } catch(e) {}
+  })();
+
+  /* ── 7. Chatbot ── */
+  var PERIOD_CHAT_ANSWERS = {
+    cramps: {
+      q: '💊 How can I manage cramps?',
+      a: 'Apply a heating pad to your lower abdomen, take ibuprofen at the first sign of pain, try gentle yoga (Child\'s Pose, Supine Twist), and stay hydrated. Magnesium-rich foods like dark chocolate and nuts can also help.'
+    },
+    cycle_length: {
+      q: '🩸 What\'s a normal cycle length?',
+      a: 'A typical menstrual cycle is 21–35 days, with 28 days being the average. Cycles can vary month to month — this is completely normal. Track a few cycles to understand your personal pattern.'
+    },
+    irregular: {
+      q: '🌡️ What causes irregular periods?',
+      a: 'Common causes include stress, significant weight changes, thyroid issues, PCOS, and hormonal imbalances. Occasional irregularity is normal, but if it persists, speak with your healthcare provider.'
+    },
+    yoga_pms: {
+      q: '🧘 Can yoga help with PMS?',
+      a: 'Yes! Gentle yoga can reduce PMS symptoms by lowering cortisol and improving circulation. Try Child\'s Pose, Legs-Up-the-Wall, and Cat-Cow. Even 15 minutes daily can make a noticeable difference.'
+    },
+    fatigue: {
+      q: '💤 Why am I so tired during my period?',
+      a: 'Fatigue during menstruation is caused by hormonal shifts (dropping oestrogen and progesterone), blood loss leading to lower iron, and prostaglandins causing inflammation. Rest, iron-rich foods, and staying hydrated all help.'
+    }
+  };
+
+  function chatAnswer(key) {
+    var data = PERIOD_CHAT_ANSWERS[key];
+    if (!data) return;
+    var box = document.getElementById('chatbot-messages');
+    var userMsg = document.createElement('div');
+    userMsg.className = 'chat-msg user';
+    userMsg.textContent = data.q;
+    box.appendChild(userMsg);
+    var botMsg = document.createElement('div');
+    botMsg.className = 'chat-msg bot';
+    botMsg.textContent = data.a;
+    box.appendChild(botMsg);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  /* ── 8. FAB scroll visibility ── */
+  (function() {
+    var fab = document.getElementById('fab-top');
+    window.addEventListener('scroll', function() {
+      fab.classList.toggle('fab-visible', window.scrollY > 200);
+    }, { passive: true });
+  })();
+
+  /* ── Existing functions kept for backward compatibility ── */
+  function calculateCycle(lastPeriod, cycleLength) {
+    var nextPeriod = new Date(lastPeriod.getTime() + cycleLength * MS_PER_DAY);
+    var ovulation  = new Date(lastPeriod.getTime() + (cycleLength - 14) * MS_PER_DAY);
+    return { nextPeriod: nextPeriod, ovulation: ovulation };
+  }
+
+  function saveCycleData(lastPeriod, cycleLength) {
+    localStorage.setItem('periodData', JSON.stringify({ lastPeriod: lastPeriod, cycleLength: cycleLength }));
+  }
+
+  function loadCycleData() {
+    var raw = localStorage.getItem('periodData');
+    if (raw === null) return null;
+    try { return JSON.parse(raw); } catch(e) { return null; }
+  }
+
+  function formatDate(date) {
+    var months = ['January','February','March','April','May','June',
+      'July','August','September','October','November','December'];
+    return date.getDate() + ' ' + months[date.getMonth()] + ' ' + date.getFullYear();
+  }
+
+  /* ── 9. Restore on load ── */
+  (function() {
+    var now = new Date();
+    renderCalendar(now.getFullYear(), now.getMonth());
+    renderHistory();
+    renderPredictions();
+  })();
+</script>
+
+<script src="theme.js"></script>
+<script>
+  /* DS nav init */
+  (function(){
+    var nav=document.getElementById('ds-nav'),hb=document.getElementById('ds-hamburger'),mm=document.getElementById('ds-mobile');
+    if(!nav||!hb||!mm)return;
+    window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40);},{passive:true});
+    hb.addEventListener('click',function(){var o=mm.classList.toggle('open');hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',String(o));});
+    mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');hb.classList.remove('open');});});
+  }());
+</script>
+</body>
+</html>

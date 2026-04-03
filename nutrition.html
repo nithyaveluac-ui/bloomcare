@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nutrition Guide — BloomCare</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="bloomcare-ds.css" />
+  <style>
+    /* ── Page shell ── */
+    .page-wrap {
+      min-height: 100vh;
+      background: var(--color-bg);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── Notification banner ── */
+    .notification-banner {
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      font-weight: 500;
+      gap: 12px;
+    }
+
+    .notification-banner .banner-text {
+      flex: 1;
+    }
+
+    .notification-banner .banner-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+      opacity: 0.85;
+      transition: opacity var(--transition);
+    }
+
+    .notification-banner .banner-close:hover { opacity: 1; }
+
+    /* ── Header ── */
+    .page-header {
+      background: var(--color-surface);
+      border-bottom: 1.5px solid var(--color-border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .page-header .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+
+    .btn-logout {
+      padding: 8px 18px;
+      background: transparent;
+      color: var(--color-primary);
+      border: 1.5px solid var(--color-primary);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-family);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .btn-logout:hover { background: var(--color-primary); color: #fff; }
+
+    /* ── Navbar ── */
+    .page-nav {
+      background: var(--color-surface);
+      border-bottom: 1px solid var(--color-border);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .nav-link {
+      display: inline-block;
+      padding: 12px 16px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      border-bottom: 2.5px solid transparent;
+      white-space: nowrap;
+      transition: color var(--transition), border-color var(--transition);
+    }
+
+    .nav-link:hover { color: var(--color-primary); text-decoration: none; }
+    .nav-link.active { color: var(--color-primary); border-bottom-color: var(--color-primary); }
+
+    /* ── Main ── */
+    .page-main {
+      flex: 1;
+      padding: 40px 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* ── Hero ── */
+    .page-hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .page-hero .hero-icon { font-size: 3rem; line-height: 1; margin-bottom: 12px; }
+
+    .page-hero h1 {
+      font-size: 2rem;
+      color: var(--color-text);
+      margin-bottom: 8px;
+    }
+
+    .page-hero p {
+      color: var(--color-text-muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* ── Input card ── */
+    .input-card {
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--color-border);
+      padding: 28px 24px;
+      margin-bottom: 28px;
+    }
+
+    .input-card h2 {
+      font-size: 1.1rem;
+      color: var(--color-text);
+      margin-bottom: 20px;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-family);
+      font-size: 1rem;
+      color: var(--color-text);
+      background: var(--color-surface);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237a5068' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+
+    .form-group select:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(233, 30, 140, 0.12);
+    }
+
+    .btn-submit {
+      padding: 12px 24px;
+      background: var(--color-primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-family);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+      width: 100%;
+    }
+
+    .btn-submit:hover {
+      background: var(--color-primary-dark);
+      box-shadow: 0 4px 14px rgba(233, 30, 140, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-submit:active { transform: translateY(0); }
+
+    /* ── Results panel ── */
+    #results { display: none; }
+
+    .results-card {
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--color-border);
+      padding: 28px 24px;
+      margin-bottom: 28px;
+    }
+
+    .results-card h2 {
+      font-size: 1.1rem;
+      color: var(--color-text);
+      margin-bottom: 20px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .result-card {
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+    }
+
+    .result-card .rc-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-primary);
+      margin-bottom: 8px;
+    }
+
+    .result-card .rc-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    /* ── CSS bar chart ── */
+    .macro-chart {
+      margin-bottom: 24px;
+    }
+
+    .macro-chart h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .chart-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .chart-bar-label {
+      width: 90px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-text);
+      flex-shrink: 0;
+    }
+
+    .chart-bar-track {
+      flex: 1;
+      height: 14px;
+      background: var(--color-border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+
+    .chart-bar-fill {
+      height: 100%;
+      border-radius: 7px;
+      transition: width 0.6s ease;
+    }
+
+    .chart-bar-fill.protein { background: var(--color-primary); }
+    .chart-bar-fill.carbs   { background: var(--color-secondary); }
+    .chart-bar-fill.fat     { background: #f59e0b; }
+
+    .chart-bar-pct {
+      width: 38px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* ── Food suggestions ── */
+    .food-suggestions h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .food-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .food-tag {
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    /* ── Chatbot panel ── */
+    .chatbot-card {
+      background: var(--color-surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--color-border);
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .chatbot-card h2 {
+      font-size: 1.1rem;
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+
+    .chatbot-card .chatbot-subtitle {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chatbot-messages {
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      min-height: 120px;
+      max-height: 240px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chat-msg {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      max-width: 90%;
+    }
+
+    .chat-msg.bot {
+      background: var(--color-primary-light);
+      color: var(--color-text);
+      align-self: flex-start;
+    }
+
+    .chat-msg.user {
+      background: var(--color-primary);
+      color: #fff;
+      align-self: flex-end;
+    }
+
+    .chatbot-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .preset-btn {
+      padding: 7px 14px;
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: 20px;
+      font-family: var(--font-family);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-text);
+      cursor: pointer;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .preset-btn:hover {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    /* ── Feature: bloomcare-enhancements, NutritionUI 6: two-column-layout ── */
+    .nutrition-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ── Feature: bloomcare-enhancements, NutritionUI 7: donut-macro-chart ── */
+    .donut-chart-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .donut-chart {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: conic-gradient(var(--color-primary) 0% 30%, var(--color-secondary) 30% 75%, #f59e0b 75% 100%);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .donut-chart::after {
+      content: '';
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      background: var(--color-surface);
+    }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-dot.protein { background: var(--color-primary); }
+    .legend-dot.carbs   { background: var(--color-secondary); }
+    .legend-dot.fat     { background: #f59e0b; }
+
+    /* ── Feature: bloomcare-enhancements, NutritionUI 8: recommended-foods-grid ── */
+    .food-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .food-rec-card {
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .food-rec-card .food-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .food-rec-card .food-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 4px;
+    }
+
+    .food-rec-card .food-desc {
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      line-height: 1.4;
+    }
+
+    /* Feature: bloomcare-enhancements, NutritionUI 9: activity-toggle-buttons */
+    .activity-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .activity-btn {
+      padding: 7px 12px;
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: 20px;
+      font-family: var(--font-family);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-text);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+    .activity-btn.selected {
+      background: var(--color-primary);
+      border-color: var(--color-primary);
+      color: #fff;
+    }
+
+    /* Feature: bloomcare-enhancements, NutritionUI 10: reset-button */
+    .btn-reset {
+      margin-top: 10px;
+      padding: 10px 24px;
+      background: transparent;
+      color: var(--color-text-muted);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-family);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-reset:hover { border-color: var(--color-primary); color: var(--color-primary); }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .page-main { padding: 28px 16px; }
+      .input-grid { grid-template-columns: 1fr; }
+      .result-grid { grid-template-columns: 1fr; }
+      .page-hero h1 { font-size: 1.5rem; }
+      .page-nav { padding: 0 12px; }
+      .nutrition-layout { grid-template-columns: 1fr; }
+      .food-cards-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ── Feature: bloomcare-enhancements, NutritionUI 1: hero-entrance-animation ── */
+    @keyframes heroFadeSlideUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-hero .hero-icon {
+      animation: heroFadeSlideUp 0.6s ease both;
+      animation-delay: 0.05s;
+    }
+
+    .page-hero h1 {
+      animation: heroFadeSlideUp 0.6s ease both;
+      animation-delay: 0.18s;
+    }
+
+    .page-hero p {
+      animation: heroFadeSlideUp 0.6s ease both;
+      animation-delay: 0.3s;
+    }
+
+    /* ── Feature: bloomcare-enhancements, NutritionUI 2: form-focus-animation ── */
+    @keyframes inputCardGlow {
+      0%   { border-color: var(--color-border); box-shadow: var(--shadow-sm); }
+      50%  { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(233,30,140,0.15), var(--shadow-sm); }
+      100% { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(233,30,140,0.15), var(--shadow-sm); }
+    }
+
+    .input-card:focus-within {
+      animation: inputCardGlow 0.35s ease forwards;
+    }
+
+    @keyframes btnPulse {
+      0%   { box-shadow: 0 0 0 0 rgba(233,30,140,0.45); }
+      70%  { box-shadow: 0 0 0 10px rgba(233,30,140,0); }
+      100% { box-shadow: 0 0 0 0 rgba(233,30,140,0); }
+    }
+
+    .btn-submit:hover {
+      animation: btnPulse 0.9s ease infinite;
+    }
+
+    /* ── Feature: bloomcare-enhancements, NutritionUI 3: results-stagger-animation ── */
+    @keyframes resultsFadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    #results.visible {
+      animation: resultsFadeIn 0.5s ease both;
+    }
+
+    #result-cards .flip-card-wrapper:nth-child(1) { animation: resultsFadeIn 0.45s ease both; animation-delay: 0ms; }
+    #result-cards .flip-card-wrapper:nth-child(2) { animation: resultsFadeIn 0.45s ease both; animation-delay: 100ms; }
+    #result-cards .flip-card-wrapper:nth-child(3) { animation: resultsFadeIn 0.45s ease both; animation-delay: 200ms; }
+    #result-cards .flip-card-wrapper:nth-child(4) { animation: resultsFadeIn 0.45s ease both; animation-delay: 300ms; }
+
+    /* ── Feature: bloomcare-enhancements, NutritionUI 4: chatbot-slide-animation ── */
+    @keyframes chatbotSlideIn {
+      from { opacity: 0; transform: translateX(32px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .chatbot-card {
+      animation: chatbotSlideIn 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      animation-delay: 0.4s;
+    }
+
+    /* ── Feature: bloomcare-enhancements, NutritionUI 5: floating-action-button ── */
+    .fab-top {
+      position: fixed;
+      bottom: 28px;
+      left: 24px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: #fff;
+      font-size: 1.25rem;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(233,30,140,0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .fab-top.fab-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .fab-top:hover {
+      transform: translateY(-3px) scale(1.08);
+      box-shadow: 0 8px 24px rgba(233,30,140,0.45);
+    }
+
+    .fab-top:active { transform: scale(0.95); }
+
+    @media (max-width: 768px) {
+      .fab-top { bottom: 20px; left: 16px; width: 42px; height: 42px; font-size: 1.1rem; }
+    }
+
+    /* ── Feature: bloomcare-enhancements, FlipUI 1: flip-card-base-styles ── */
+    .flip-card-wrapper {
+      perspective: 900px;
+      min-height: 130px;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 130px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .flip-card-wrapper:hover .flip-card-inner,
+    .flip-card-wrapper.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* ── Feature: bloomcare-enhancements, FlipUI 2: flip-card-front-face ── */
+    .flip-card-front {
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+    }
+
+    .flip-card-front .rc-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .flip-card-front .rc-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-primary);
+      margin-bottom: 6px;
+    }
+
+    .flip-card-front .rc-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .flip-card-front .rc-hint {
+      font-size: 0.7rem;
+      color: var(--color-text-muted);
+      margin-top: 6px;
+    }
+
+    /* ── Feature: bloomcare-enhancements, FlipUI 3: flip-card-back-face ── */
+    .flip-card-back {
+      background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+      color: #fff;
+      transform: rotateY(180deg);
+      border: none;
+    }
+
+    .flip-card-back .rc-back-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      opacity: 0.85;
+      margin-bottom: 8px;
+    }
+
+    .flip-card-back .rc-back-tip {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      opacity: 0.95;
+    }
+
+    /* Touch-friendly tap indicator */
+    .flip-card-front::after {
+      content: '↻';
+      position: absolute;
+      bottom: 8px;
+      right: 10px;
+      font-size: 0.75rem;
+      color: var(--color-text-muted);
+      opacity: 0.6;
+    }
+
+    /* ── Feature: bloomcare-enhancements, FlipUI 4: flip-card-responsive ── */
+    @media (max-width: 480px) {
+      .flip-card-wrapper,
+      .flip-card-inner {
+        min-height: 120px;
+      }
+      .flip-card-front .rc-value { font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body class="page-wrap">
+
+<!-- Feature: bloomcare-enhancements, NutritionUI 5: floating-action-button -->
+<button class="fab-top" id="fab-top" type="button" aria-label="Scroll to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Feature: bloomcare-enhancements, Section 1: notification_banner -->
+<div id="notification-banner" class="notification-banner" role="alert">
+  <span class="banner-text">🌸 Tip: Staying hydrated supports metabolism — aim for 8 glasses of water daily!</span>
+  <button class="banner-close" type="button" aria-label="Dismiss notification" onclick="document.getElementById('notification-banner').style.display='none'">✕</button>
+</div>
+
+<!-- DS Navbar -->
+<nav class="ds-nav" id="ds-nav">
+  <a href="index.html" class="ds-nav__logo"><div class="ds-nav__logo-icon">🌸</div>BloomCare</a>
+  <ul class="ds-nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="pregnancy.html">Pregnancy</a></li>
+    <li><a href="period.html">Period Tracker</a></li>
+    <li><a href="nutrition.html" class="active">Nutrition</a></li>
+    <li><a href="wellness.html">Wellness</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+    <button class="ds-nav__hamburger" id="ds-hamburger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ds-nav__mobile" id="ds-mobile">
+  <a href="index.html">🏠 Home</a>
+  <a href="dashboard.html">📊 Dashboard</a>
+  <a href="pregnancy.html">🤰 Pregnancy</a>
+  <a href="period.html">📅 Period Tracker</a>
+  <a href="nutrition.html">🥗 Nutrition</a>
+  <a href="wellness.html">🧘 Wellness</a>
+  <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+</div>
+
+<!-- Feature: bloomcare-enhancements, Section 4: page_hero -->
+<main class="page-main" style="padding-top:88px;">
+  <section class="page-hero">
+    <div class="hero-icon">🥗</div>
+    <h1>Nutrition Guide</h1>
+    <p>Get personalised daily calorie and macro targets tailored to your body, activity level, and health goals.</p>
+  </section>
+
+  <!-- Feature: bloomcare-enhancements, Section 5: calculator_form -->
+  <!-- Feature: bloomcare-enhancements, NutritionUI 6: two-column-layout -->
+  <div class="nutrition-layout">
+
+    <!-- Left column: Your Details -->
+    <div class="input-card">
+      <h2>📋 Your Details</h2>
+      <div class="input-grid">
+
+        <div class="form-group">
+          <label for="age-input">Age (years)</label>
+          <input type="number" id="age-input" min="1" max="120" placeholder="e.g. 28" aria-describedby="nutrition-error" />
+        </div>
+
+        <div class="form-group">
+          <label for="gender-input">Gender</label>
+          <select id="gender-input" aria-describedby="nutrition-error">
+            <option value="female" selected>Female</option>
+            <option value="male">Male</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="height-input">Height (cm)</label>
+          <input type="number" id="height-input" min="1" placeholder="e.g. 165" aria-describedby="nutrition-error" />
+        </div>
+
+        <div class="form-group">
+          <label for="weight-input">Weight (kg)</label>
+          <input type="number" id="weight-input" min="1" placeholder="e.g. 65" aria-describedby="nutrition-error" />
+        </div>
+
+        <!-- Feature: bloomcare-enhancements, NutritionUI 9: activity-toggle-buttons -->
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Activity Level</label>
+          <select id="activity-input" aria-describedby="nutrition-error" style="display:none">
+            <option value="">Select activity level</option>
+            <option value="sedentary">Sedentary</option>
+            <option value="light">Light</option>
+            <option value="moderate">Moderate</option>
+            <option value="active">Active</option>
+            <option value="very_active">Very Active</option>
+          </select>
+          <div class="activity-btn-group" role="group" aria-label="Activity level">
+            <button type="button" class="activity-btn" data-value="sedentary" onclick="selectActivity(this)">🛋️ Sedentary</button>
+            <button type="button" class="activity-btn" data-value="light" onclick="selectActivity(this)">🚶 Light</button>
+            <button type="button" class="activity-btn" data-value="moderate" onclick="selectActivity(this)">🏃 Moderate</button>
+            <button type="button" class="activity-btn" data-value="active" onclick="selectActivity(this)">💪 Active</button>
+            <button type="button" class="activity-btn" data-value="very_active" onclick="selectActivity(this)">🔥 Very Active</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="pregnancy-input">Pregnancy / Breastfeeding Status</label>
+          <select id="pregnancy-input" aria-describedby="nutrition-error">
+            <option value="not_pregnant">Not Pregnant</option>
+            <option value="trimester_1">1st Trimester</option>
+            <option value="trimester_2">2nd Trimester (+300 kcal)</option>
+            <option value="trimester_3">3rd Trimester (+500 kcal)</option>
+            <option value="breastfeeding">Breastfeeding (+500 kcal)</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label for="goal-input">Health Goal</label>
+          <select id="goal-input" aria-describedby="nutrition-error">
+            <option value="">Select health goal</option>
+            <option value="lose_weight">Lose Weight</option>
+            <option value="maintain">Maintain Weight</option>
+            <option value="gain_muscle">Gain Muscle</option>
+          </select>
+        </div>
+
+      </div>
+
+      <p id="nutrition-error" class="field-error" role="alert"></p>
+      <button type="button" class="btn-submit" onclick="handleNutritionSubmit()">Calculate My Nutrients</button>
+      <!-- Feature: bloomcare-enhancements, NutritionUI 10: reset-button -->
+      <button type="button" class="btn-reset" onclick="resetNutritionForm()">Reset</button>
+    </div>
+
+    <!-- Right column: Results -->
+    <!-- Feature: bloomcare-enhancements, Section 6: results_panel -->
+    <section id="results" aria-live="polite">
+      <div class="results-card">
+        <h2>📊 Your Daily Nutrient Targets</h2>
+
+        <div class="result-grid" id="result-cards"></div>
+
+        <!-- Feature: bloomcare-enhancements, NutritionUI 7: donut-macro-chart -->
+        <div class="macro-chart" id="macro-chart">
+          <h3>Macronutrient Split</h3>
+          <div class="donut-chart-wrap">
+            <div class="donut-chart" id="donut-chart"></div>
+            <div class="donut-legend">
+              <div class="legend-item">
+                <span class="legend-dot protein"></span>
+                <span id="legend-protein">Protein — 0%</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot carbs"></span>
+                <span id="legend-carbs">Carbs — 0%</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot fat"></span>
+                <span id="legend-fat">Fat — 0%</span>
+              </div>
+            </div>
+          </div>
+          <!-- Keep bar chart for accessibility / fallback -->
+          <div class="chart-bar-row">
+            <span class="chart-bar-label">Protein</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill protein" id="bar-protein" style="width:0%"></div></div>
+            <span class="chart-bar-pct" id="pct-protein">0%</span>
+          </div>
+          <div class="chart-bar-row">
+            <span class="chart-bar-label">Carbohydrates</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill carbs" id="bar-carbs" style="width:0%"></div></div>
+            <span class="chart-bar-pct" id="pct-carbs">0%</span>
+          </div>
+          <div class="chart-bar-row">
+            <span class="chart-bar-label">Fat</span>
+            <div class="chart-bar-track"><div class="chart-bar-fill fat" id="bar-fat" style="width:0%"></div></div>
+            <span class="chart-bar-pct" id="pct-fat">0%</span>
+          </div>
+        </div>
+
+        <!-- Feature: bloomcare-enhancements, NutritionUI 8: recommended-foods-grid -->
+        <div class="food-suggestions" id="food-suggestions">
+          <h3>🍽️ Recommended Foods</h3>
+          <div class="food-cards-grid">
+            <div class="food-rec-card">
+              <div class="food-icon">🥚</div>
+              <div class="food-name">Eggs</div>
+              <div class="food-desc">Complete protein, rich in vitamins B12 and D</div>
+            </div>
+            <div class="food-rec-card">
+              <div class="food-icon">🍗</div>
+              <div class="food-name">Chicken breast</div>
+              <div class="food-desc">Lean protein, low in fat, high in niacin</div>
+            </div>
+            <div class="food-rec-card">
+              <div class="food-icon">🍚</div>
+              <div class="food-name">Brown rice</div>
+              <div class="food-desc">Complex carbs, fibre, and manganese</div>
+            </div>
+            <div class="food-rec-card">
+              <div class="food-icon">🌾</div>
+              <div class="food-name">Oats</div>
+              <div class="food-desc">Slow-release energy, beta-glucan for heart health</div>
+            </div>
+            <div class="food-rec-card">
+              <div class="food-icon">🥑</div>
+              <div class="food-name">Avocado</div>
+              <div class="food-desc">Healthy monounsaturated fats, potassium, folate</div>
+            </div>
+            <div class="food-rec-card">
+              <div class="food-icon">🫒</div>
+              <div class="food-name">Olive oil</div>
+              <div class="food-desc">Anti-inflammatory oleic acid, vitamin E</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /.nutrition-layout -->
+
+  <!-- Feature: bloomcare-enhancements, Section 7: chatbot_panel -->
+  <div class="chatbot-card">
+    <h2>💬 Health Q&amp;A</h2>
+    <p class="chatbot-subtitle">Select a question to get instant health guidance.</p>
+    <div class="chatbot-messages" id="chatbot-messages">
+      <div class="chat-msg bot">👋 Hi! I'm your BloomCare nutrition assistant. Tap a question below to get started.</div>
+    </div>
+    <div class="chatbot-presets" id="chatbot-presets">
+      <button class="preset-btn" type="button" onclick="chatAnswer('hydration')">💧 How much water should I drink?</button>
+      <button class="preset-btn" type="button" onclick="chatAnswer('protein')">🥩 Why is protein important?</button>
+      <button class="preset-btn" type="button" onclick="chatAnswer('pregnancy_diet')">🤰 What should I eat during pregnancy?</button>
+      <button class="preset-btn" type="button" onclick="chatAnswer('iron')">🩸 How can I boost my iron intake?</button>
+      <button class="preset-btn" type="button" onclick="chatAnswer('snacks')">🍎 What are healthy snack ideas?</button>
+      <button class="preset-btn" type="button" onclick="chatAnswer('weight_loss')">⚖️ Tips for healthy weight loss?</button>
+    </div>
+  </div>
+
+</main>
+
+<script src="auth.js"></script>
+<script src="script.js"></script>
+<script src="nutrition.js"></script>
+<script src="ai-chat.js"></script>
+<script>
+  checkSession();
+  initEmergencyButton();
+
+  /* ── Feature: bloomcare-enhancements, NutritionUI 9: activity-toggle-buttons ── */
+  function selectActivity(btn) {
+    document.querySelectorAll('.activity-btn').forEach(function(b) { b.classList.remove('selected'); });
+    btn.classList.add('selected');
+    document.getElementById('activity-input').value = btn.dataset.value;
+  }
+
+  /* ── Feature: bloomcare-enhancements, NutritionUI 10: reset-button ── */
+  function resetNutritionForm() {
+    ['age-input','height-input','weight-input'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    ['gender-input','activity-input','pregnancy-input','goal-input'].forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) el.selectedIndex = 0;
+    });
+    document.querySelectorAll('.activity-btn').forEach(function(b) { b.classList.remove('selected'); });
+    var errorEl = document.getElementById('nutrition-error');
+    if (errorEl) { errorEl.textContent = ''; errorEl.style.display = 'none'; }
+    var results = document.getElementById('results');
+    if (results) { results.style.display = 'none'; results.classList.remove('visible'); }
+    try { localStorage.removeItem('nutritionData'); } catch(e) {}
+  }
+
+  /* ── Feature: bloomcare-enhancements, NutritionUI 10: localStorage-restore ── */
+  (function restoreNutritionForm() {
+    try {
+      var saved = JSON.parse(localStorage.getItem('nutritionData') || 'null');
+      if (!saved) return;
+      if (saved.age)    document.getElementById('age-input').value    = saved.age;
+      if (saved.height) document.getElementById('height-input').value = saved.height;
+      if (saved.weight) document.getElementById('weight-input').value = saved.weight;
+      if (saved.gender) document.getElementById('gender-input').value = saved.gender;
+      if (saved.pregnancy) document.getElementById('pregnancy-input').value = saved.pregnancy;
+      if (saved.goal)   document.getElementById('goal-input').value   = saved.goal;
+      if (saved.activity) {
+        document.getElementById('activity-input').value = saved.activity;
+        var btn = document.querySelector('.activity-btn[data-value="' + saved.activity + '"]');
+        if (btn) btn.classList.add('selected');
+      }
+    } catch(e) {}
+  })();
+
+  /* ── FAB scroll-to-top visibility ── */
+  (function() {
+    var fab = document.getElementById('fab-top');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 200) {
+        fab.classList.add('fab-visible');
+      } else {
+        fab.classList.remove('fab-visible');
+      }
+    }, { passive: true });
+  })();
+
+  /* ── Food suggestions by goal ── */
+  var FOOD_SUGGESTIONS = {
+    lose_weight: [
+      '🥦 Broccoli', '🥗 Mixed greens', '🍗 Grilled chicken', '🐟 Salmon',
+      '🥚 Eggs', '🫐 Blueberries', '🍵 Green tea', '🥒 Cucumber',
+      '🍋 Lemon water', '🌾 Oats'
+    ],
+    maintain: [
+      '🍚 Brown rice', '🥑 Avocado', '🥜 Almonds', '🍗 Chicken breast',
+      '🥛 Greek yoghurt', '🍠 Sweet potato', '🫘 Lentils', '🍌 Banana',
+      '🥦 Broccoli', '🫐 Berries'
+    ],
+    gain_muscle: [
+      '🥩 Lean beef', '🍗 Chicken breast', '🥚 Eggs', '🐟 Tuna',
+      '🥛 Cottage cheese', '🍚 White rice', '🍠 Sweet potato', '🥜 Peanut butter',
+      '🫘 Black beans', '🌾 Quinoa'
+    ]
+  };
+
+  /* ── Chatbot answers ── */
+  var CHAT_ANSWERS = {
+    hydration: {
+      q: '💧 How much water should I drink?',
+      a: 'Aim for 8–10 glasses (2–2.5 litres) per day. During pregnancy or intense exercise, increase to 10–12 glasses. Herbal teas and water-rich foods like cucumber and watermelon also count!'
+    },
+    protein: {
+      q: '🥩 Why is protein important?',
+      a: 'Protein builds and repairs muscles, supports immune function, and keeps you feeling full longer. Women generally need 46–60 g/day, rising to 70–100 g during pregnancy.'
+    },
+    pregnancy_diet: {
+      q: '🤰 What should I eat during pregnancy?',
+      a: 'Focus on folate (leafy greens, lentils), iron (lean meat, spinach), calcium (dairy, tofu), and omega-3s (salmon, walnuts). Avoid raw fish, unpasteurised cheese, and excess caffeine.'
+    },
+    iron: {
+      q: '🩸 How can I boost my iron intake?',
+      a: 'Eat iron-rich foods like red meat, spinach, lentils, and fortified cereals. Pair them with vitamin C (orange juice, bell peppers) to boost absorption. Avoid tea/coffee with meals as they inhibit iron uptake.'
+    },
+    snacks: {
+      q: '🍎 What are healthy snack ideas?',
+      a: 'Great options: apple with almond butter, Greek yoghurt with berries, hummus with veggie sticks, a small handful of mixed nuts, or rice cakes with avocado. Keep portions moderate!'
+    },
+    weight_loss: {
+      q: '⚖️ Tips for healthy weight loss?',
+      a: 'Create a modest calorie deficit (300–500 kcal/day), prioritise protein and fibre to stay full, stay hydrated, get 7–8 hours of sleep, and combine cardio with strength training. Avoid crash diets.'
+    }
+  };
+
+  function chatAnswer(key) {
+    var data = CHAT_ANSWERS[key];
+    if (!data) return;
+    var box = document.getElementById('chatbot-messages');
+
+    var userMsg = document.createElement('div');
+    userMsg.className = 'chat-msg user';
+    userMsg.textContent = data.q;
+    box.appendChild(userMsg);
+
+    var botMsg = document.createElement('div');
+    botMsg.className = 'chat-msg bot';
+    botMsg.textContent = data.a;
+    box.appendChild(botMsg);
+
+    box.scrollTop = box.scrollHeight;
+  }
+
+  /* ── Extended handleNutritionSubmit — handles gender & pregnancy ── */
+  function handleNutritionSubmit() {
+    var errorEl = document.getElementById('nutrition-error');
+    errorEl.textContent = '';
+    errorEl.style.display = 'none';
+
+    var ageVal        = document.getElementById('age-input').value.trim();
+    var genderVal     = document.getElementById('gender-input').value;
+    var heightVal     = document.getElementById('height-input').value.trim();
+    var weightVal     = document.getElementById('weight-input').value.trim();
+    var activityVal   = document.getElementById('activity-input').value;
+    var pregnancyVal  = document.getElementById('pregnancy-input').value;
+    var goalVal       = document.getElementById('goal-input').value;
+
+    if (!ageVal || !heightVal || !weightVal || !activityVal || !goalVal) {
+      errorEl.textContent = 'Please fill in all fields before calculating.';
+      errorEl.style.display = 'block';
+      document.getElementById('results').style.display = 'none';
+      return;
+    }
+
+    var age    = Number(ageVal);
+    var height = Number(heightVal);
+    var weight = Number(weightVal);
+
+    if (isNaN(age) || age <= 0 || isNaN(weight) || weight <= 0 || isNaN(height) || height <= 0) {
+      errorEl.textContent = 'Please enter valid positive numbers for age, weight, and height.';
+      errorEl.style.display = 'block';
+      document.getElementById('results').style.display = 'none';
+      return;
+    }
+
+    /* Gender-aware Mifflin-St Jeor BMR */
+    var ACTIVITY_MULTIPLIERS = {
+      sedentary: 1.2, light: 1.375, moderate: 1.55, active: 1.725, very_active: 1.9
+    };
+    var multiplier = ACTIVITY_MULTIPLIERS[activityVal] || 1.2;
+    var bmr;
+    if (genderVal === 'male') {
+      bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+    } else {
+      bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+    }
+    var calories = Math.round(bmr * multiplier);
+
+    /* Pregnancy adjustment */
+    if (pregnancyVal === 'trimester_2') calories += 300;
+    if (pregnancyVal === 'trimester_3') calories += 500;
+    if (pregnancyVal === 'breastfeeding') calories += 500;
+
+    var macros = calculateMacros(calories, goalVal);
+
+    /* Render result cards */
+    var cardsEl = document.getElementById('result-cards');
+    cardsEl.innerHTML =
+      _rc('Daily Calories', calories + ' kcal') +
+      _rc('Protein', macros.protein + ' g') +
+      _rc('Carbohydrates', macros.carbs + ' g') +
+      _rc('Fat', macros.fat + ' g');
+
+    /* CSS bar chart — proportional to kcal contribution */
+    var proteinKcal = macros.protein * 4;
+    var carbsKcal   = macros.carbs   * 4;
+    var fatKcal     = macros.fat     * 9;
+    var totalMacroKcal = proteinKcal + carbsKcal + fatKcal || 1;
+
+    function pct(val) { return Math.round((val / totalMacroKcal) * 100); }
+
+    var pProtein = pct(proteinKcal);
+    var pCarbs   = pct(carbsKcal);
+    var pFat     = pct(fatKcal);
+
+    document.getElementById('bar-protein').style.width = pProtein + '%';
+    document.getElementById('bar-carbs').style.width   = pCarbs   + '%';
+    document.getElementById('bar-fat').style.width     = pFat     + '%';
+    document.getElementById('pct-protein').textContent = pProtein + '%';
+    document.getElementById('pct-carbs').textContent   = pCarbs   + '%';
+    document.getElementById('pct-fat').textContent     = pFat     + '%';
+
+    /* Donut chart — update conic-gradient dynamically */
+    var pCarbsEnd = pProtein + pCarbs;
+    document.getElementById('donut-chart').style.background =
+      'conic-gradient(' +
+        'var(--color-primary) 0% ' + pProtein + '%, ' +
+        'var(--color-secondary) ' + pProtein + '% ' + pCarbsEnd + '%, ' +
+        '#f59e0b ' + pCarbsEnd + '% 100%' +
+      ')';
+    document.getElementById('legend-protein').textContent = 'Protein — ' + pProtein + '%';
+    document.getElementById('legend-carbs').textContent   = 'Carbs — '   + pCarbs   + '%';
+    document.getElementById('legend-fat').textContent     = 'Fat — '     + pFat     + '%';
+
+    document.getElementById('results').style.display = 'block';
+    document.getElementById('results').classList.add('visible');
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    /* ── Feature: bloomcare-enhancements, NutritionUI 10: localStorage-save ── */
+    try {
+      localStorage.setItem('nutritionData', JSON.stringify({
+        age: ageVal, gender: genderVal, height: heightVal, weight: weightVal,
+        activity: activityVal, pregnancy: pregnancyVal, goal: goalVal
+      }));
+    } catch(e) {}
+  }
+
+  /* ── Feature: bloomcare-enhancements, FlipUI 5: flip-card-data ── */
+  var FLIP_CARD_DATA = {
+    'Daily Calories': {
+      icon: '🔥',
+      hint: 'Tap to learn more',
+      backTitle: 'About Calories',
+      backTip: 'Calories are your body\'s fuel. Eating close to your target supports energy balance, metabolism, and long-term health goals.'
+    },
+    'Protein': {
+      icon: '🥩',
+      hint: 'Tap to learn more',
+      backTitle: 'Why Protein Matters',
+      backTip: 'Protein builds muscle, repairs tissue, and keeps you full. Spread intake across meals — aim for 20–30 g per sitting for best absorption.'
+    },
+    'Carbohydrates': {
+      icon: '🌾',
+      hint: 'Tap to learn more',
+      backTitle: 'Smart Carbs',
+      backTip: 'Carbs are your brain\'s preferred fuel. Choose whole grains, legumes, and fruit over refined sugars for sustained energy and fibre.'
+    },
+    'Fat': {
+      icon: '🥑',
+      hint: 'Tap to learn more',
+      backTitle: 'Healthy Fats',
+      backTip: 'Fats support hormones, brain health, and vitamin absorption. Prioritise unsaturated fats from avocado, nuts, olive oil, and oily fish.'
+    }
+  };
+
+  /* ── Feature: bloomcare-enhancements, FlipUI 6: flip-card-renderer ── */
+  function _rc(label, value) {
+    var data = FLIP_CARD_DATA[label] || { icon: '📊', hint: 'Tap to learn more', backTitle: label, backTip: 'Your personalised target based on your details.' };
+    var safeId = 'flip-' + label.replace(/\s+/g, '-').toLowerCase();
+    return (
+      '<!-- Feature: bloomcare-enhancements, FlipUI 7: ' + label.toLowerCase().replace(/\s+/g, '-') + '-flip-card -->' +
+      '<div class="flip-card-wrapper" id="' + safeId + '" onclick="toggleFlipCard(this)" role="button" tabindex="0" aria-label="' + label + ' flip card, ' + value + '">' +
+        '<div class="flip-card-inner">' +
+          '<div class="flip-card-front">' +
+            '<div class="rc-icon">' + data.icon + '</div>' +
+            '<div class="rc-label">' + label + '</div>' +
+            '<div class="rc-value">' + value + '</div>' +
+            '<div class="rc-hint">' + data.hint + '</div>' +
+          '</div>' +
+          '<div class="flip-card-back">' +
+            '<div class="rc-back-title">' + data.backTitle + '</div>' +
+            '<div class="rc-back-tip">' + data.backTip + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  /* ── Feature: bloomcare-enhancements, FlipUI 8: flip-card-toggle ── */
+  function toggleFlipCard(el) {
+    el.classList.toggle('flipped');
+  }
+
+  /* Keyboard accessibility for flip cards */
+  document.addEventListener('keydown', function(e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('flip-card-wrapper')) {
+      e.preventDefault();
+      toggleFlipCard(e.target);
+    }
+  });
+</script>
+
+<script>
+  /* DS nav init */
+  (function(){
+    var nav=document.getElementById('ds-nav'),hb=document.getElementById('ds-hamburger'),mm=document.getElementById('ds-mobile');
+    if(!nav||!hb||!mm)return;
+    window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40);},{passive:true});
+    hb.addEventListener('click',function(){var o=mm.classList.toggle('open');hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',String(o));});
+    mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');hb.classList.remove('open');});});
+  }());
+</script>
+</body>
+</html>

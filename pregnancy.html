@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pregnancy Care — BloomCare</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="bloomcare-ds.css" />
+  <style>
+    /* ============================================================
+       bc-pregnancy — fully scoped (prefix: bc-)
+       No global overrides to style.css
+    ============================================================ */
+
+    /* ── Keyframes ── */
+    @keyframes bcFadeUp   { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes bcPulse    { 0%,100% { box-shadow:0 0 0 0 rgba(233,30,140,.35); } 50% { box-shadow:0 0 0 10px rgba(233,30,140,0); } }
+    @keyframes bcSlideIn  { from { opacity:0; transform:translateX(-12px); } to { opacity:1; transform:translateX(0); } }
+    @keyframes bcBarGrow  { from { width:0; } to { width:var(--bc-bar-w,0%); } }
+
+    /* ── Shell ── */
+    .bc-preg-page { min-height:100vh; background:#fdf4f9; font-family:'Segoe UI',system-ui,sans-serif; }
+
+    /* ── Navbar ── */
+    .bc-nav {
+      background:#fff; border-bottom:1.5px solid #f0d0e8;
+      padding:0 32px; display:flex; align-items:center; justify-content:space-between;
+      box-shadow:0 2px 8px rgba(233,30,140,.08); position:sticky; top:0; z-index:100;
+    }
+    .bc-nav__logo { font-size:1.3rem; font-weight:700; color:#e91e8c; text-decoration:none; padding:16px 0; }
+    .bc-nav__links { display:flex; align-items:center; gap:4px; }
+    .bc-nav__link {
+      padding:8px 14px; font-size:.875rem; font-weight:600; color:#7a5068;
+      text-decoration:none; border-radius:8px; transition:color .2s,background .2s;
+    }
+    .bc-nav__link:hover { color:#e91e8c; background:#fdf4f9; text-decoration:none; }
+    .bc-nav__back {
+      padding:9px 18px; background:rgba(233,30,140,.1); color:#e91e8c;
+      border:1.5px solid rgba(233,30,140,.25); border-radius:8px;
+      font-size:.875rem; font-weight:700; text-decoration:none;
+      transition:background .2s,border-color .2s;
+    }
+    .bc-nav__back:hover { background:rgba(233,30,140,.18); border-color:#e91e8c; text-decoration:none; }
+
+    /* ── Hero ── */
+    .bc-hero {
+      background:linear-gradient(135deg,#fdf4f9 0%,#f3e8f8 55%,#fce4ec 100%);
+      padding:80px 32px 64px; text-align:center;
+    }
+    .bc-hero__badge {
+      display:inline-block; background:rgba(233,30,140,.12); color:#c2177a;
+      font-size:.75rem; font-weight:700; padding:4px 14px; border-radius:20px;
+      text-transform:uppercase; letter-spacing:.5px; margin-bottom:18px;
+    }
+    .bc-hero__title { font-size:2.8rem; color:#3d1a2e; margin-bottom:12px; line-height:1.15; }
+    .bc-hero__title span { color:#e91e8c; }
+    .bc-hero__sub { font-size:1.05rem; color:#7a5068; max-width:520px; margin:0 auto 36px; }
+
+    /* ── Progress bar ── */
+    .bc-progress-wrap {
+      max-width:680px; margin:0 auto; background:#fff;
+      border-radius:16px; padding:22px 28px;
+      border:1.5px solid #f0d0e8; box-shadow:0 4px 20px rgba(233,30,140,.08);
+    }
+    .bc-progress-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .bc-progress-label { font-size:.82rem; font-weight:700; color:#7a5068; }
+    .bc-progress-pct { font-size:1rem; font-weight:800; color:#e91e8c; }
+    .bc-progress-track {
+      height:12px; background:#f0d0e8; border-radius:6px; overflow:hidden; position:relative;
+    }
+    .bc-progress-fill {
+      height:100%; border-radius:6px;
+      background:linear-gradient(90deg,#ec4899,#8b5cf6);
+      transition:width .5s cubic-bezier(.4,0,.2,1);
+      width:2.5%; /* default week 1 */
+    }
+    .bc-progress-ticks { display:flex; justify-content:space-between; margin-top:6px; }
+    .bc-progress-ticks span { font-size:.68rem; color:#7a5068; font-weight:600; }
+
+    /* ── Section wrapper ── */
+    .bc-section { padding:72px 32px; max-width:1100px; margin:0 auto; }
+    .bc-section--alt { background:linear-gradient(135deg,#fdf4f9,#f3e8f8); }
+    .bc-section__label {
+      display:inline-block; background:rgba(233,30,140,.1); color:#c2177a;
+      font-size:.72rem; font-weight:700; padding:4px 12px; border-radius:20px;
+      text-transform:uppercase; letter-spacing:.5px; margin-bottom:10px;
+    }
+    .bc-section__title { font-size:1.7rem; color:#3d1a2e; margin-bottom:8px; }
+    .bc-section__sub { font-size:.95rem; color:#7a5068; margin-bottom:36px; max-width:560px; }
+
+    /* ── Trimester cards ── */
+    .bc-trimester-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:24px; }
+    .bc-trimester-card {
+      background:#fff; border-radius:16px; border:1.5px solid #f0d0e8;
+      padding:28px 24px; box-shadow:0 4px 20px rgba(233,30,140,.08);
+      transition:transform .28s,box-shadow .28s; position:relative; overflow:hidden;
+      cursor:default;
+    }
+    .bc-trimester-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:4px; border-radius:16px 16px 0 0;
+    }
+    .bc-trimester-card--1::before { background:linear-gradient(90deg,#ec4899,#f472b6); }
+    .bc-trimester-card--2::before { background:linear-gradient(90deg,#8b5cf6,#a78bfa); }
+    .bc-trimester-card--3::before { background:linear-gradient(90deg,#e91e8c,#9c27b0); }
+    .bc-trimester-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(233,30,140,.18); }
+    .bc-trimester-card__badge {
+      display:inline-block; padding:4px 12px; border-radius:20px;
+      font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.4px; margin-bottom:14px;
+    }
+    .bc-trimester-card--1 .bc-trimester-card__badge { background:#fce4ec; color:#c2177a; }
+    .bc-trimester-card--2 .bc-trimester-card__badge { background:#ede9fe; color:#6d28d9; }
+    .bc-trimester-card--3 .bc-trimester-card__badge { background:#f3e5f5; color:#6a1b9a; }
+    .bc-trimester-card__title { font-size:1.15rem; font-weight:700; color:#3d1a2e; margin-bottom:4px; }
+    .bc-trimester-card__weeks { font-size:.78rem; color:#7a5068; font-weight:600; margin-bottom:12px; }
+    .bc-trimester-card__desc { font-size:.875rem; color:#7a5068; line-height:1.65; margin-bottom:16px; }
+    .bc-trimester-card__divider { border:none; border-top:1px solid #f0d0e8; margin:14px 0; }
+    .bc-trimester-card__label { font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:#e91e8c; margin-bottom:8px; }
+    .bc-trimester-card__list { list-style:none; padding:0; display:flex; flex-direction:column; gap:6px; }
+    .bc-trimester-card__list li { font-size:.84rem; color:#7a5068; display:flex; align-items:flex-start; gap:8px; line-height:1.5; }
+    .bc-trimester-card__list li::before { content:'•'; color:#e91e8c; font-weight:700; flex-shrink:0; }
+
+    /* ── Week tracker ── */
+    .bc-week-tracker { background:#fff; border-radius:16px; border:1.5px solid #f0d0e8; padding:28px 24px; box-shadow:0 4px 20px rgba(233,30,140,.08); }
+    .bc-week-grid {
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:8px; margin-bottom:28px;
+    }
+    .bc-week-item {
+      aspect-ratio:1; border-radius:10px; border:1.5px solid #f0d0e8;
+      background:#fff; display:flex; align-items:center; justify-content:center;
+      font-size:.8rem; font-weight:700; color:#7a5068; cursor:pointer;
+      transition:background .2s,color .2s,border-color .2s,transform .18s,box-shadow .18s;
+      user-select:none; position:relative;
+    }
+    .bc-week-item:hover { background:#fce4ec; color:#e91e8c; border-color:#e91e8c; transform:scale(1.1); }
+    .bc-week-item--active {
+      background:linear-gradient(135deg,#e91e8c,#9c27b0); color:#fff;
+      border-color:transparent; box-shadow:0 4px 14px rgba(233,30,140,.4);
+      animation:bcPulse 1.8s ease infinite;
+    }
+    .bc-week-item--t1 { border-left:3px solid #ec4899; }
+    .bc-week-item--t2 { border-left:3px solid #8b5cf6; }
+    .bc-week-item--t3 { border-left:3px solid #9c27b0; }
+    .bc-week-item--active { border-left-color:transparent; }
+
+    /* Week legend */
+    .bc-week-legend { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:20px; }
+    .bc-week-legend__item { display:flex; align-items:center; gap:6px; font-size:.75rem; font-weight:600; color:#7a5068; }
+    .bc-week-legend__dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+
+    /* ── Dynamic info panel ── */
+    .bc-info-panel {
+      background:linear-gradient(135deg,#fdf4f9,#f3e8f8);
+      border-radius:14px; border:1.5px solid #f0d0e8;
+      padding:26px 24px; margin-top:4px;
+      animation:bcFadeUp .35s ease both;
+    }
+    .bc-info-panel__header { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+    .bc-info-panel__week-badge {
+      min-width:56px; height:56px; border-radius:50%;
+      background:linear-gradient(135deg,#e91e8c,#9c27b0); color:#fff;
+      font-size:1.2rem; font-weight:800;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 4px 14px rgba(233,30,140,.35); flex-shrink:0;
+    }
+    .bc-info-panel__title { font-size:1.1rem; font-weight:700; color:#3d1a2e; }
+    .bc-info-panel__tri { font-size:.78rem; color:#7a5068; margin-top:2px; }
+    .bc-info-panel__grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .bc-info-panel__field { animation:bcSlideIn .3s ease both; }
+    .bc-info-panel__field--full { grid-column:1/-1; }
+    .bc-info-field__label { font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:#e91e8c; margin-bottom:4px; }
+    .bc-info-field__value { font-size:.9rem; color:#3d1a2e; font-weight:600; }
+    .bc-info-field__desc { font-size:.82rem; color:#7a5068; margin-top:3px; line-height:1.55; }
+
+    /* ── Tips cards ── */
+    .bc-tips-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:20px; }
+    .bc-tip-card {
+      background:#fff; border-radius:14px; border:1.5px solid #f0d0e8;
+      padding:22px 20px; box-shadow:0 4px 16px rgba(233,30,140,.07);
+      display:flex; gap:16px; align-items:flex-start;
+      transition:transform .22s,box-shadow .22s,border-color .22s;
+      cursor:default;
+    }
+    .bc-tip-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(233,30,140,.16); border-color:#f8a8d4; }
+    .bc-tip-card__icon { font-size:2rem; flex-shrink:0; line-height:1; transition:transform .22s; }
+    .bc-tip-card:hover .bc-tip-card__icon { transform:scale(1.15) rotate(-5deg); }
+    .bc-tip-card__title { font-size:.9rem; font-weight:700; color:#3d1a2e; margin-bottom:5px; }
+    .bc-tip-card__desc { font-size:.8rem; color:#7a5068; line-height:1.55; }
+
+    /* ── Safety ── */
+    .bc-safety-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .bc-safety-card { border-radius:14px; padding:26px 22px; }
+    .bc-safety-card--do { background:#e8f5e9; border:1.5px solid #a5d6a7; }
+    .bc-safety-card--dont { background:#fdecea; border:1.5px solid #ef9a9a; }
+    .bc-safety-card__title { font-size:1rem; font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:8px; }
+    .bc-safety-card--do .bc-safety-card__title { color:#2e7d32; }
+    .bc-safety-card--dont .bc-safety-card__title { color:#c62828; }
+    .bc-safety-card__list { list-style:none; padding:0; display:flex; flex-direction:column; gap:9px; }
+    .bc-safety-card__list li { font-size:.875rem; display:flex; align-items:flex-start; gap:8px; line-height:1.5; }
+    .bc-safety-card--do .bc-safety-card__list li { color:#1b5e20; }
+    .bc-safety-card--dont .bc-safety-card__list li { color:#b71c1c; }
+    .bc-safety-card--do .bc-safety-card__list li::before { content:'✓'; color:#2e7d32; font-weight:700; flex-shrink:0; }
+    .bc-safety-card--dont .bc-safety-card__list li::before { content:'✕'; color:#c62828; font-weight:700; flex-shrink:0; }
+
+    /* ── Footer ── */
+    .bc-footer { background:#3d1a2e; color:rgba(255,255,255,.7); padding:24px 32px; text-align:center; font-size:.85rem; }
+    .bc-footer a { color:#f8a8d4; text-decoration:none; }
+    .bc-footer a:hover { color:#fff; }
+
+    /* ── Responsive ── */
+    @media (max-width:768px) {
+      .bc-hero__title { font-size:1.9rem; }
+      .bc-section { padding:44px 16px; }
+      .bc-nav { padding:0 16px; }
+      .bc-nav__links { display:none; }
+      .bc-safety-grid { grid-template-columns:1fr; }
+      .bc-info-panel__grid { grid-template-columns:1fr; }
+      .bc-progress-wrap { padding:18px 16px; }
+    }
+    @media (max-width:480px) {
+      .bc-hero__title { font-size:1.5rem; }
+      .bc-week-grid { grid-template-columns:repeat(auto-fill,minmax(42px,1fr)); gap:6px; }
+    }
+  </style>
+</head>
+<body class="bc-preg-page">
+
+<!-- ── Navbar ── -->
+<nav class="ds-nav" id="ds-nav">
+  <a href="index.html" class="ds-nav__logo"><div class="ds-nav__logo-icon">🌸</div>BloomCare</a>
+  <ul class="ds-nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="pregnancy.html" class="active">Pregnancy</a></li>
+    <li><a href="period.html">Period Tracker</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="stories.html">Stories</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+    <button class="ds-nav__hamburger" id="ds-hamburger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ds-nav__mobile" id="ds-mobile">
+  <a href="index.html">🏠 Home</a>
+  <a href="dashboard.html">📊 Dashboard</a>
+  <a href="pregnancy.html">🤰 Pregnancy</a>
+  <a href="period.html">📅 Period Tracker</a>
+  <a href="nutrition.html">🥗 Nutrition</a>
+  <a href="wellness.html">🧘 Wellness</a>
+  <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+</div>
+
+<!-- ── Hero ── -->
+<section class="bc-hero" aria-labelledby="bc-hero-title">
+  <span class="bc-hero__badge">🤰 Pregnancy Tracker</span>
+  <h1 class="bc-hero__title" id="bc-hero-title">Pregnancy <span>Care</span></h1>
+  <p class="bc-hero__sub">Track your journey week by week — milestones, development, and personalised tips.</p>
+
+  <!-- Progress bar -->
+  <div class="bc-progress-wrap" role="region" aria-label="Pregnancy progress">
+    <div class="bc-progress-header">
+      <span class="bc-progress-label" id="bc-prog-label">Week 1 of 40</span>
+      <span class="bc-progress-pct" id="bc-prog-pct">2.5%</span>
+    </div>
+    <div class="bc-progress-track" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="40" id="bc-prog-bar-wrap">
+      <div class="bc-progress-fill" id="bc-prog-fill"></div>
+    </div>
+    <div class="bc-progress-ticks">
+      <span>Week 1</span><span>Week 10</span><span>Week 20</span><span>Week 30</span><span>Week 40</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── Trimester Module ── -->
+<section class="bc-section" aria-labelledby="bc-trimester-title">
+  <span class="bc-section__label">Trimesters</span>
+  <h2 class="bc-section__title" id="bc-trimester-title">📅 Three Stages of Pregnancy</h2>
+  <p class="bc-section__sub">Each trimester brings unique changes. Hover a card to explore.</p>
+  <div class="bc-trimester-grid">
+
+    <article class="bc-trimester-card bc-trimester-card--1">
+      <span class="bc-trimester-card__badge">First Trimester</span>
+      <h3 class="bc-trimester-card__title">Weeks 1 – 12</h3>
+      <p class="bc-trimester-card__weeks">🌱 Foundation stage</p>
+      <p class="bc-trimester-card__desc">The most critical period for fetal development. Baby grows from a single cell to about 6 cm. Hormonal changes are intense.</p>
+      <hr class="bc-trimester-card__divider" />
+      <div class="bc-trimester-card__label">Common Symptoms</div>
+      <ul class="bc-trimester-card__list">
+        <li>Morning sickness and nausea</li>
+        <li>Fatigue and breast tenderness</li>
+        <li>Frequent urination</li>
+        <li>Mood swings and food aversions</li>
+      </ul>
+      <hr class="bc-trimester-card__divider" />
+      <div class="bc-trimester-card__label">Care Tips</div>
+      <ul class="bc-trimester-card__list">
+        <li>Start prenatal vitamins (folic acid essential)</li>
+        <li>Avoid alcohol, smoking, and raw foods</li>
+        <li>Schedule your first prenatal appointment</li>
+      </ul>
+    </article>
+
+    <article class="bc-trimester-card bc-trimester-card--2">
+      <span class="bc-trimester-card__badge">Second Trimester</span>
+      <h3 class="bc-trimester-card__title">Weeks 13 – 26</h3>
+      <p class="bc-trimester-card__weeks">🌿 Growth stage — the golden trimester</p>
+      <p class="bc-trimester-card__desc">Nausea usually eases, energy returns, and you'll feel baby's first movements (quickening) around week 18–22.</p>
+      <hr class="bc-trimester-card__divider" />
+      <div class="bc-trimester-card__label">Common Symptoms</div>
+      <ul class="bc-trimester-card__list">
+        <li>Baby kicks and movements</li>
+        <li>Back pain and round ligament pain</li>
+        <li>Skin changes and stretch marks</li>
+        <li>Nasal congestion and leg cramps</li>
+      </ul>
+      <hr class="bc-trimester-card__divider" />
+      <div class="bc-trimester-card__label">Care Tips</div>
+      <ul class="bc-trimester-card__list">
+        <li>Anatomy scan ultrasound around week 20</li>
+        <li>Gentle exercise — walking, prenatal yoga</li>
+        <li>Increase calcium and iron intake</li>
+      </ul>
+    </article>
+
+    <article class="bc-trimester-card bc-trimester-card--3">
+      <span class="bc-trimester-card__badge">Third Trimester</span>
+      <h3 class="bc-trimester-card__title">Weeks 27 – 40</h3>
+      <p class="bc-trimester-card__weeks">🌸 Final stage — preparing for birth</p>
+      <p class="bc-trimester-card__desc">Baby gains most of their weight and organs mature. Braxton Hicks contractions become more noticeable.</p>
+      <hr class="bc-trimester-card__divider" />
+      <div class="bc-trimester-card__label">Common Symptoms</div>
+      <ul class="bc-trimester-card__list">
+        <li>Shortness of breath and heartburn</li>
+        <li>Swollen feet and ankles</li>
+        <li>Braxton Hicks contractions</li>
+        <li>Frequent urination returns</li>
+      </ul>
+      <hr class="bc-trimester-card__divider" />
+      <div class="bc-trimester-card__label">Care Tips</div>
+      <ul class="bc-trimester-card__list">
+        <li>Prepare hospital bag by week 36</li>
+        <li>Monitor baby's kick counts daily</li>
+        <li>Rest on your left side for circulation</li>
+      </ul>
+    </article>
+
+  </div>
+</section>
+
+<!-- ── Week Tracker Module ── -->
+<div class="bc-section--alt">
+  <section class="bc-section" aria-labelledby="bc-week-title">
+    <span class="bc-section__label">Week Tracker</span>
+    <h2 class="bc-section__title" id="bc-week-title">👶 Weekly Development</h2>
+    <p class="bc-section__sub">Click any week to see baby development, body changes, and tips for that week.</p>
+
+    <div class="bc-week-tracker">
+      <!-- Legend -->
+      <div class="bc-week-legend" aria-label="Trimester colour legend">
+        <div class="bc-week-legend__item"><div class="bc-week-legend__dot" style="background:#ec4899"></div>1st Trimester (1–12)</div>
+        <div class="bc-week-legend__item"><div class="bc-week-legend__dot" style="background:#8b5cf6"></div>2nd Trimester (13–26)</div>
+        <div class="bc-week-legend__item"><div class="bc-week-legend__dot" style="background:#9c27b0"></div>3rd Trimester (27–40)</div>
+      </div>
+
+      <!-- Clickable week grid (bc-week-item) — built by JS -->
+      <div class="bc-week-grid" id="bc-week-grid" role="list" aria-label="Pregnancy weeks 1 to 40"></div>
+
+      <!-- Dynamic info panel — populated by JS -->
+      <div class="bc-info-panel" id="bc-info-panel" aria-live="polite">
+        <div class="bc-info-panel__header">
+          <div class="bc-info-panel__week-badge" id="bc-ip-badge">1</div>
+          <div>
+            <div class="bc-info-panel__title" id="bc-ip-title">Week 1</div>
+            <div class="bc-info-panel__tri" id="bc-ip-tri">1st Trimester</div>
+          </div>
+        </div>
+        <div class="bc-info-panel__grid">
+          <div class="bc-info-panel__field">
+            <div class="bc-info-field__label">Baby Size</div>
+            <div class="bc-info-field__value" id="bc-ip-size">—</div>
+          </div>
+          <div class="bc-info-panel__field">
+            <div class="bc-info-field__label">Trimester</div>
+            <div class="bc-info-field__value" id="bc-ip-trimester">—</div>
+          </div>
+          <div class="bc-info-panel__field bc-info-panel__field--full">
+            <div class="bc-info-field__label">👶 Baby Development</div>
+            <div class="bc-info-field__desc" id="bc-ip-baby">—</div>
+          </div>
+          <div class="bc-info-panel__field bc-info-panel__field--full">
+            <div class="bc-info-field__label">🤰 Your Body Changes</div>
+            <div class="bc-info-field__desc" id="bc-ip-body">—</div>
+          </div>
+          <div class="bc-info-panel__field bc-info-panel__field--full">
+            <div class="bc-info-field__label">💡 Tips for This Week</div>
+            <div class="bc-info-field__desc" id="bc-ip-tips">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── Care Tips Module ── -->
+<section class="bc-section" aria-labelledby="bc-tips-title">
+  <span class="bc-section__label">Care Tips</span>
+  <h2 class="bc-section__title" id="bc-tips-title">🥗 Nutrition, Exercise &amp; Reminders</h2>
+  <p class="bc-section__sub">Small daily habits that make a big difference throughout your pregnancy.</p>
+  <div class="bc-tips-grid">
+    <div class="bc-tip-card"><span class="bc-tip-card__icon">🥦</span><div><div class="bc-tip-card__title">Folate &amp; Iron</div><div class="bc-tip-card__desc">Spinach, lentils, and fortified cereals support neural tube development and prevent anaemia.</div></div></div>
+    <div class="bc-tip-card"><span class="bc-tip-card__icon">🥛</span><div><div class="bc-tip-card__title">Calcium Daily</div><div class="bc-tip-card__desc">Milk, yogurt, and tofu build strong bones and teeth for your growing baby.</div></div></div>
+    <div class="bc-tip-card"><span class="bc-tip-card__icon">💧</span><div><div class="bc-tip-card__title">Stay Hydrated</div><div class="bc-tip-card__desc">Drink 8–10 glasses of water daily. Supports amniotic fluid and reduces swelling.</div></div></div>
+    <div class="bc-tip-card"><span class="bc-tip-card__icon">🚶</span><div><div class="bc-tip-card__title">Gentle Exercise</div><div class="bc-tip-card__desc">A 20-minute daily walk improves circulation, mood, and prepares your body for labour.</div></div></div>
+    <div class="bc-tip-card"><span class="bc-tip-card__icon">🧘</span><div><div class="bc-tip-card__title">Prenatal Yoga</div><div class="bc-tip-card__desc">Reduces back pain, improves flexibility, and calms anxiety. Safe from the second trimester.</div></div></div>
+    <div class="bc-tip-card"><span class="bc-tip-card__icon">🩺</span><div><div class="bc-tip-card__title">Doctor Visits</div><div class="bc-tip-card__desc">Don't skip prenatal appointments. They catch issues early and track your baby's growth.</div></div></div>
+    <div class="bc-tip-card"><span class="bc-tip-card__icon">😴</span><div><div class="bc-tip-card__title">Prioritise Rest</div><div class="bc-tip-card__desc">Aim for 7–9 hours of sleep. Sleep on your left side in the third trimester.</div></div></div>
+    <div class="bc-tip-card"><span class="bc-tip-card__icon">💊</span><div><div class="bc-tip-card__title">Prenatal Vitamins</div><div class="bc-tip-card__desc">Take folic acid, iron, and calcium supplements daily as recommended by your doctor.</div></div></div>
+  </div>
+</section>
+
+<!-- ── Safety Module ── -->
+<div class="bc-section--alt">
+  <section class="bc-section" aria-labelledby="bc-safety-title">
+    <span class="bc-section__label">Safety</span>
+    <h2 class="bc-section__title" id="bc-safety-title">⚠️ Do's &amp; Don'ts</h2>
+    <p class="bc-section__sub">Simple guidelines to keep you and your baby safe throughout all three trimesters.</p>
+    <div class="bc-safety-grid">
+      <div class="bc-safety-card bc-safety-card--do">
+        <h3 class="bc-safety-card__title">✅ Do's</h3>
+        <ul class="bc-safety-card__list">
+          <li>Take prenatal vitamins daily</li>
+          <li>Attend all scheduled prenatal appointments</li>
+          <li>Exercise gently — walking, swimming, yoga</li>
+          <li>Sleep on your left side in the third trimester</li>
+          <li>Eat small, frequent meals to manage nausea</li>
+          <li>Monitor baby's kick counts from week 28</li>
+          <li>Stay hydrated — at least 8 glasses daily</li>
+          <li>Discuss all medications with your doctor</li>
+          <li>Prepare your hospital bag by week 36</li>
+          <li>Build a support network around you</li>
+        </ul>
+      </div>
+      <div class="bc-safety-card bc-safety-card--dont">
+        <h3 class="bc-safety-card__title">🚫 Don'ts</h3>
+        <ul class="bc-safety-card__list">
+          <li>Avoid alcohol — no safe amount during pregnancy</li>
+          <li>Do not smoke or be near secondhand smoke</li>
+          <li>Avoid raw or undercooked meat, fish, and eggs</li>
+          <li>Limit caffeine to under 200 mg per day</li>
+          <li>Avoid high-mercury fish (shark, swordfish)</li>
+          <li>Don't take hot baths or use saunas</li>
+          <li>Avoid contact sports or high-impact activities</li>
+          <li>Don't clean cat litter (toxoplasmosis risk)</li>
+          <li>Avoid unpasteurised dairy and deli meats</li>
+          <li>Don't ignore unusual symptoms — call your doctor</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── Footer ── -->
+<footer class="bc-footer">
+  <p>🌸 BloomCare — Pregnancy Care &nbsp;|&nbsp;
+    <a href="dashboard.html">Dashboard</a> &nbsp;|&nbsp;
+    <a href="period.html">Period Tracker</a> &nbsp;|&nbsp;
+    <a href="nutrition.html">Nutrition</a>
+  </p>
+</footer>
+
+<script src="script.js"></script>
+<script src="ai-chat.js"></script>
+<script>
+  /* ── Session guard ── */
+  if (typeof checkSession === 'function') checkSession();
+  if (typeof initEmergencyButton === 'function') initEmergencyButton();
+
+  /* ── Week data: 40 entries ── */
+  var BC_WEEKS = [
+    { size:'Poppy seed (0.1 mm)',       tri:'1st', baby:'Fertilisation occurs; the zygote begins dividing rapidly.',                                    body:'No visible symptoms yet. Implantation happens around day 6–10.',                          tips:'Start folic acid (400 mcg/day) even before you know you\'re pregnant.' },
+    { size:'Sesame seed (1 mm)',         tri:'1st', baby:'Embryo implants in the uterine wall and the placenta begins forming.',                         body:'Possible light spotting (implantation bleeding) and mild cramping.',                       tips:'Avoid alcohol and smoking from this point forward.' },
+    { size:'Lentil (2 mm)',              tri:'1st', baby:'Neural tube begins forming — this becomes the brain and spinal cord.',                          body:'Fatigue and breast tenderness may start. hCG levels rise rapidly.',                       tips:'Book your first prenatal appointment if you haven\'t already.' },
+    { size:'Poppy cluster (3 mm)',       tri:'1st', baby:'Heart begins beating; arm and leg buds appear.',                                               body:'Morning sickness may begin. Heightened sense of smell is common.',                        tips:'Eat small, frequent meals to manage nausea. Ginger tea can help.' },
+    { size:'Sesame seed (4 mm)',         tri:'1st', baby:'Brain, heart, and digestive system forming rapidly.',                                          body:'Nausea, fatigue, and frequent urination are typical.',                                    tips:'Stay hydrated. Avoid strong smells that trigger nausea.' },
+    { size:'Lentil (6 mm)',              tri:'1st', baby:'Facial features start forming; nose and jaw visible.',                                         body:'Morning sickness often peaks. Food aversions are common.',                               tips:'Try vitamin B6 for nausea. Rest as much as your body needs.' },
+    { size:'Blueberry (1.3 cm)',         tri:'1st', baby:'Hands and feet forming; eyelids developing.',                                                  body:'Bloating and mood swings. Waistline may feel tighter.',                                   tips:'Wear comfortable, loose clothing. Avoid tight waistbands.' },
+    { size:'Kidney bean (1.6 cm)',       tri:'1st', baby:'Fingers and toes forming; the tail disappears.',                                               body:'Nausea may ease slightly. First prenatal visit usually this week.',                       tips:'First prenatal appointment — bring a list of questions for your doctor.' },
+    { size:'Grape (2.3 cm)',             tri:'1st', baby:'All essential organs have begun forming.',                                                      body:'Visible bump may start. Heartburn and indigestion possible.',                            tips:'Eat smaller meals more frequently to ease heartburn.' },
+    { size:'Kumquat (3.1 cm)',           tri:'1st', baby:'Baby can swallow and kick (though not felt yet).',                                             body:'Energy may improve slightly. Round ligament pain can begin.',                            tips:'Gentle stretching can ease round ligament pain.' },
+    { size:'Fig (4.1 cm)',               tri:'1st', baby:'Fingernails and hair follicles forming.',                                                       body:'Nausea often improves. Appetite may return.',                                            tips:'Focus on iron-rich foods — spinach, lentils, lean meat.' },
+    { size:'Lime (5.4 cm)',              tri:'1st', baby:'Reflexes developing; baby opens and closes fists.',                                            body:'End of first trimester. Risk of miscarriage drops significantly.',                       tips:'Share your news if you\'re ready. Consider announcing to close family.' },
+    { size:'Peach (7.4 cm)',             tri:'2nd', baby:'Vocal cords forming; intestines moving into abdomen.',                                         body:'Second trimester begins. Most symptoms ease for many women.',                            tips:'Start thinking about a birth plan. Research your options.' },
+    { size:'Lemon (8.7 cm)',             tri:'2nd', baby:'Baby can make facial expressions; sucking reflex present.',                                    body:'Energy boost common. Bump becomes more visible.',                                        tips:'Moisturise your bump daily to support skin elasticity.' },
+    { size:'Apple (10.1 cm)',            tri:'2nd', baby:'Baby can sense light; taste buds forming.',                                                    body:'Skin may glow. Nasal congestion and nosebleeds possible.',                               tips:'Use a saline nasal spray for congestion. Stay hydrated.' },
+    { size:'Avocado (11.6 cm)',          tri:'2nd', baby:'Skeleton hardening from cartilage to bone.',                                                   body:'Back pain may begin. Anatomy scan scheduled around week 18–20.',                         tips:'Practice good posture. Use a pregnancy pillow for support.' },
+    { size:'Pear (13 cm)',               tri:'2nd', baby:'Baby can hear sounds from outside the womb.',                                                  body:'Talk and sing to your bump — baby can hear you!',                                        tips:'Play music or read aloud to your baby. It\'s never too early.' },
+    { size:'Bell pepper (14.2 cm)',      tri:'2nd', baby:'Unique fingerprints forming; yawning and hiccupping.',                                         body:'Anatomy scan this week. You may learn the sex of your baby.',                           tips:'Prepare questions for your anatomy scan appointment.' },
+    { size:'Mango (15.3 cm)',            tri:'2nd', baby:'Vernix (protective coating) covers baby\'s skin.',                                             body:'First movements (quickening) felt — like flutters or bubbles.',                         tips:'Start a kick count journal to track baby\'s movements.' },
+    { size:'Banana (16.4 cm)',           tri:'2nd', baby:'Baby swallowing amniotic fluid; practising breathing.',                                        body:'Movements become more regular. Leg cramps may start.',                                   tips:'Stretch your calves before bed to prevent leg cramps.' },
+    { size:'Carrot (26.7 cm)',           tri:'2nd', baby:'Eyebrows and eyelashes forming; baby can blink.',                                              body:'Stretch marks may appear. Moisturise regularly.',                                        tips:'Use cocoa butter or vitamin E oil on your bump and hips.' },
+    { size:'Spaghetti squash (27.8 cm)', tri:'2nd', baby:'Baby\'s senses are developing rapidly.',                                                       body:'Braxton Hicks contractions may begin. Perfectly normal.',                               tips:'Practice breathing techniques for labour. Consider a birth class.' },
+    { size:'Grapefruit (28.9 cm)',       tri:'2nd', baby:'Baby can recognise your voice.',                                                               body:'Back pain and pelvic pressure increase. Rest often.',                                    tips:'Swim or do water aerobics — great for back pain relief.' },
+    { size:'Ear of corn (30 cm)',        tri:'2nd', baby:'Brain developing rapidly; lungs maturing.',                                                    body:'Glucose screening test usually done this week.',                                         tips:'Eat balanced meals to manage blood sugar. Avoid sugary drinks.' },
+    { size:'Cauliflower (34.6 cm)',      tri:'3rd', baby:'Baby gaining fat; skin becoming less wrinkled.',                                               body:'Third trimester begins. Shortness of breath may start.',                                 tips:'Sleep propped up slightly to ease breathing. Use extra pillows.' },
+    { size:'Scallion (35.6 cm)',         tri:'3rd', baby:'Eyes open and close; baby responds to light.',                                                 body:'Swelling in feet and ankles is common. Elevate legs when resting.',                      tips:'Reduce salt intake to help with swelling. Wear comfortable shoes.' },
+    { size:'Head of lettuce (36.6 cm)',  tri:'3rd', baby:'Baby practises breathing movements regularly.',                                                body:'Heartburn and indigestion often worsen. Eat smaller meals.',                             tips:'Avoid lying down immediately after eating. Eat dinner early.' },
+    { size:'Eggplant (37.6 cm)',         tri:'3rd', baby:'Baby\'s lungs and brain maturing rapidly.',                                                    body:'Prepare your hospital bag. Discuss birth plan with your doctor.',                        tips:'Pack your hospital bag now: clothes, documents, snacks, baby items.' },
+    { size:'Butternut squash (38.6 cm)', tri:'3rd', baby:'Baby gaining about 200g per week.',                                                            body:'Pelvic pressure increases as baby drops lower. Frequent urination returns.',             tips:'Do pelvic floor exercises daily to prepare for labour and recovery.' },
+    { size:'Cabbage (39.9 cm)',          tri:'3rd', baby:'Baby\'s immune system strengthening.',                                                         body:'Nesting instinct may kick in. Rest and conserve energy.',                               tips:'Rest as much as possible. Let others help with chores.' },
+    { size:'Coconut (41.1 cm)',          tri:'3rd', baby:'Baby is fully formed and gaining final weight.',                                               body:'Cervix may begin to dilate. Watch for signs of labour.',                                 tips:'Know the signs of labour: regular contractions, water breaking, bloody show.' },
+    { size:'Jicama (42.4 cm)',           tri:'3rd', baby:'Fingernails may extend beyond fingertips.',                                                    body:'Braxton Hicks more frequent. True labour has a regular pattern.',                       tips:'Time your contractions. True labour contractions get closer together.' },
+    { size:'Pineapple (43.7 cm)',        tri:'3rd', baby:'Baby\'s skull bones are still soft for birth.',                                                body:'Extreme fatigue is normal. Sleep as much as possible.',                                  tips:'Rest, rest, rest. Your body is preparing for a major event.' },
+    { size:'Cantaloupe (45 cm)',         tri:'3rd', baby:'Baby is in head-down position (ideally).',                                                     body:'Doctor checks baby\'s position. Discuss options if breech.',                            tips:'Ask your doctor about baby\'s position at your next appointment.' },
+    { size:'Honeydew melon (46.2 cm)',   tri:'3rd', baby:'Lungs nearly fully mature.',                                                                   body:'Weekly prenatal visits begin. Monitor for signs of preeclampsia.',                       tips:'Report any sudden swelling, headaches, or vision changes immediately.' },
+    { size:'Romaine lettuce (47.4 cm)',  tri:'3rd', baby:'Baby shedding vernix and lanugo.',                                                             body:'Cervix continues to ripen. Mucus plug may pass.',                                       tips:'Passing the mucus plug is normal — labour may be days or weeks away.' },
+    { size:'Swiss chard (48.6 cm)',      tri:'3rd', baby:'Baby practising sucking and grasping.',                                                        body:'Lightening (baby dropping) may occur. Breathing becomes easier.',                       tips:'Enjoy the easier breathing! Baby is getting into position.' },
+    { size:'Leek (49.8 cm)',             tri:'3rd', baby:'Baby is fully developed and ready for birth.',                                                 body:'Any day now! Watch for regular contractions, water breaking, or bloody show.',           tips:'Stay calm. Have your hospital bag ready and your support person on call.' },
+    { size:'Mini watermelon (50.7 cm)',  tri:'3rd', baby:'Baby is at full term — organs fully mature.',                                                  body:'Due date week. Labour could begin any time.',                                            tips:'Trust your body. You\'ve done an amazing job. You\'re ready.' },
+    { size:'Small pumpkin (51.2 cm)',    tri:'3rd', baby:'Baby is fully ready for the world.',                                                           body:'You\'ve made it to 40 weeks! Your doctor will discuss next steps.',                      tips:'Discuss induction options with your doctor if labour hasn\'t started.' }
+  ];
+
+  /* ── Update progress bar ── */
+  function bcUpdateProgress(w) {
+    var pct = Math.round((w / 40) * 100);
+    document.getElementById('bc-prog-fill').style.width = pct + '%';
+    document.getElementById('bc-prog-label').textContent = 'Week ' + w + ' of 40';
+    document.getElementById('bc-prog-pct').textContent = pct + '%';
+    var bar = document.getElementById('bc-prog-bar-wrap');
+    bar.setAttribute('aria-valuenow', w);
+  }
+
+  /* ── Update info panel ── */
+  function bcUpdatePanel(w) {
+    var d = BC_WEEKS[w - 1];
+    var panel = document.getElementById('bc-info-panel');
+    /* Re-trigger animation */
+    panel.style.animation = 'none';
+    panel.offsetHeight; /* reflow */
+    panel.style.animation = 'bcFadeUp .35s ease both';
+
+    document.getElementById('bc-ip-badge').textContent = w;
+    document.getElementById('bc-ip-title').textContent = 'Week ' + w;
+    document.getElementById('bc-ip-tri').textContent = d.tri + ' Trimester';
+    document.getElementById('bc-ip-size').textContent = d.size;
+    document.getElementById('bc-ip-trimester').textContent = d.tri + ' Trimester';
+    document.getElementById('bc-ip-baby').textContent = d.baby;
+    document.getElementById('bc-ip-body').textContent = d.body;
+    document.getElementById('bc-ip-tips').textContent = d.tips;
+  }
+
+  /* ── Select a week ── */
+  function bcSelectWeek(w) {
+    /* Highlight active item */
+    document.querySelectorAll('.bc-week-item').forEach(function (el) {
+      el.classList.toggle('bc-week-item--active', parseInt(el.dataset.week, 10) === w);
+    });
+    bcUpdateProgress(w);
+    bcUpdatePanel(w);
+    /* Scroll info panel into view on mobile */
+    var panel = document.getElementById('bc-info-panel');
+    if (window.innerWidth < 768) {
+      setTimeout(function () { panel.scrollIntoView({ behavior:'smooth', block:'nearest' }); }, 80);
+    }
+    try { localStorage.setItem('pregnancyWeek', w); } catch (e) {}
+  }
+
+  /* ── Build week grid ── */
+  (function buildGrid() {
+    var grid = document.getElementById('bc-week-grid');
+    for (var w = 1; w <= 40; w++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      var tri = w <= 12 ? 't1' : w <= 26 ? 't2' : 't3';
+      btn.className = 'bc-week-item bc-week-item--' + tri;
+      btn.dataset.week = w;
+      btn.textContent = w;
+      btn.setAttribute('role', 'listitem');
+      btn.setAttribute('aria-label', 'Week ' + w);
+      btn.addEventListener('click', function () { bcSelectWeek(parseInt(this.dataset.week, 10)); });
+      grid.appendChild(btn);
+    }
+  }());
+
+  /* ── Init: restore saved week or default to 1 ── */
+  (function init() {
+    var saved = 1;
+    try { var s = parseInt(localStorage.getItem('pregnancyWeek'), 10); if (s >= 1 && s <= 40) saved = s; } catch (e) {}
+    bcSelectWeek(saved);
+  }());
+</script>
+<script src="theme.js"></script>
+<script>
+  /* DS nav init */
+  (function(){
+    var nav=document.getElementById('ds-nav'),hb=document.getElementById('ds-hamburger'),mm=document.getElementById('ds-mobile');
+    if(!nav||!hb||!mm)return;
+    window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40);},{passive:true});
+    hb.addEventListener('click',function(){var o=mm.classList.toggle('open');hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',String(o));});
+    mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');hb.classList.remove('open');});});
+  }());
+  /* Scroll reveal */
+  (function(){
+    var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');ro.unobserve(x.target);}});},{threshold:.1});
+    document.querySelectorAll('.ds-reveal').forEach(function(el){ro.observe(el);});
+  }());
+</script>
+</body>
+</html>

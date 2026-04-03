@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — BloomCare</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="bloomcare-ds.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="ds-nav" id="ds-nav">
+  <a href="index.html" class="ds-nav__logo"><div class="ds-nav__logo-icon">🌸</div>BloomCare</a>
+  <ul class="ds-nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="pregnancy.html">Pregnancy</a></li>
+    <li><a href="period.html">Period Tracker</a></li>
+    <li><a href="features.html" class="active">Features</a></li>
+    <li><a href="stories.html">Stories</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+    <button class="ds-nav__hamburger" id="ds-hamburger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ds-nav__mobile" id="ds-mobile">
+  <a href="index.html">🏠 Home</a><a href="dashboard.html">📊 Dashboard</a>
+  <a href="pregnancy.html">🤰 Pregnancy</a><a href="period.html">📅 Period Tracker</a>
+  <a href="features.html">⚡ Features</a><a href="stories.html">📖 Stories</a>
+  <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+</div>
+
+<!-- Hero -->
+<section class="ds-hero ds-hero--short" aria-labelledby="feat-title">
+  <div class="ds-blob ds-blob--1"></div><div class="ds-blob ds-blob--2"></div>
+  <div class="ds-hero__inner" style="grid-template-columns:1fr;text-align:center;max-width:720px;">
+    <div class="ds-hero__left" style="margin:0 auto;">
+      <div class="ds-hero__badge"><span>⚡</span> Platform Features</div>
+      <h1 class="ds-hero__title" id="feat-title">Everything you need,<br><span class="ds-grad-text">in one place</span></h1>
+      <p class="ds-hero__desc" style="margin:0 auto 32px;">Six powerful modules built around your health, your cycle, and your wellbeing — all free, all private.</p>
+      <div class="ds-hero__btns" style="justify-content:center;">
+        <a href="signup.html" class="ds-btn-primary">Get Started Free</a>
+        <a href="dashboard.html" class="ds-btn-outline">View Dashboard</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features grid -->
+<section class="ds-section" aria-labelledby="feat-grid-title">
+  <div class="ds-section__inner">
+    <span class="ds-eyebrow">All Features</span>
+    <h2 class="ds-section-title" id="feat-grid-title">What BloomCare offers</h2>
+    <p class="ds-section-sub">Hover or tap a card to learn more.</p>
+    <div class="ds-flip-grid">
+
+      <div class="ds-flip-card ds-reveal" role="button" tabindex="0" aria-label="Pregnancy Tracker — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front">
+            <span class="ds-flip-card__front-icon">🤰</span>
+            <span class="ds-flip-card__front-title">Pregnancy Tracker</span>
+            <span class="ds-flip-card__front-hint">Hover to learn more</span>
+          </div>
+          <div class="ds-flip-card__back">
+            <span class="ds-flip-card__back-icon">🤰</span>
+            <span class="ds-flip-card__back-title">Pregnancy Tracker</span>
+            <span class="ds-flip-card__back-desc">Week-by-week baby development, trimester tips, diet suggestions, and health guidance for all 40 weeks.</span>
+            <a href="pregnancy.html" class="ds-flip-card__back-link">Explore →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card ds-reveal" style="transition-delay:.07s" role="button" tabindex="0" aria-label="Period Tracker — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front">
+            <span class="ds-flip-card__front-icon">📅</span>
+            <span class="ds-flip-card__front-title">Period Tracker</span>
+            <span class="ds-flip-card__front-hint">Hover to learn more</span>
+          </div>
+          <div class="ds-flip-card__back">
+            <span class="ds-flip-card__back-icon">📅</span>
+            <span class="ds-flip-card__back-title">Period Tracker</span>
+            <span class="ds-flip-card__back-desc">Predict your next period, find your fertility window, and log cycle data with ease.</span>
+            <a href="period.html" class="ds-flip-card__back-link">Explore →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card ds-reveal" style="transition-delay:.14s" role="button" tabindex="0" aria-label="Nutrition Guide — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front">
+            <span class="ds-flip-card__front-icon">🥗</span>
+            <span class="ds-flip-card__front-title">Nutrition Guide</span>
+            <span class="ds-flip-card__front-hint">Hover to learn more</span>
+          </div>
+          <div class="ds-flip-card__back">
+            <span class="ds-flip-card__back-icon">🥗</span>
+            <span class="ds-flip-card__back-title">Nutrition Guide</span>
+            <span class="ds-flip-card__back-desc">Personalised calorie and macro targets using the Mifflin-St Jeor formula, adjusted for your goals.</span>
+            <a href="nutrition.html" class="ds-flip-card__back-link">Explore →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card ds-reveal" style="transition-delay:.21s" role="button" tabindex="0" aria-label="Wellness and Yoga — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front">
+            <span class="ds-flip-card__front-icon">🧘</span>
+            <span class="ds-flip-card__front-title">Wellness &amp; Yoga</span>
+            <span class="ds-flip-card__front-hint">Hover to learn more</span>
+          </div>
+          <div class="ds-flip-card__back">
+            <span class="ds-flip-card__back-icon">🧘</span>
+            <span class="ds-flip-card__back-title">Wellness &amp; Yoga</span>
+            <span class="ds-flip-card__back-desc">Mood-based yoga poses, guided breathing, daily routines, and a mental wellness check-in.</span>
+            <a href="wellness.html" class="ds-flip-card__back-link">Explore →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card ds-reveal" style="transition-delay:.28s" role="button" tabindex="0" aria-label="Emergency Button — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front">
+            <span class="ds-flip-card__front-icon">🆘</span>
+            <span class="ds-flip-card__front-title">Emergency Button</span>
+            <span class="ds-flip-card__front-hint">Hover to learn more</span>
+          </div>
+          <div class="ds-flip-card__back">
+            <span class="ds-flip-card__back-icon">🆘</span>
+            <span class="ds-flip-card__back-title">Emergency Button</span>
+            <span class="ds-flip-card__back-desc">One-tap access to your saved emergency contact or emergency services — always visible on every page.</span>
+            <a href="dashboard.html" class="ds-flip-card__back-link">Go to Dashboard →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card ds-reveal" style="transition-delay:.35s" role="button" tabindex="0" aria-label="AI Health Assistant — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front">
+            <span class="ds-flip-card__front-icon">💬</span>
+            <span class="ds-flip-card__front-title">AI Health Assistant</span>
+            <span class="ds-flip-card__front-hint">Hover to learn more</span>
+          </div>
+          <div class="ds-flip-card__back">
+            <span class="ds-flip-card__back-icon">💬</span>
+            <span class="ds-flip-card__back-title">AI Health Assistant</span>
+            <span class="ds-flip-card__back-desc">Ask health questions anytime via the floating chat widget — available on every page, always ready.</span>
+            <a href="#" class="ds-flip-card__back-link" onclick="event.stopPropagation();event.preventDefault();if(window.toggleChat)toggleChat();">Chat Now →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card ds-reveal" style="transition-delay:.42s" role="button" tabindex="0" aria-label="Smart Reminders — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front">
+            <span class="ds-flip-card__front-icon">🔔</span>
+            <span class="ds-flip-card__front-title">Smart Reminders</span>
+            <span class="ds-flip-card__front-hint">Hover to learn more</span>
+          </div>
+          <div class="ds-flip-card__back">
+            <span class="ds-flip-card__back-icon">🔔</span>
+            <span class="ds-flip-card__back-title">Smart Reminders</span>
+            <span class="ds-flip-card__back-desc">Period, medicine, water, and doctor reminders with repeat options and browser notifications.</span>
+            <a href="#" class="ds-flip-card__back-link" onclick="event.stopPropagation();event.preventDefault();if(window.rmOpen)window.rmOpen();">Set Reminder →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card ds-reveal" style="transition-delay:.49s" role="button" tabindex="0" aria-label="Theme Customisation — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front">
+            <span class="ds-flip-card__front-icon">🎨</span>
+            <span class="ds-flip-card__front-title">Theme Customisation</span>
+            <span class="ds-flip-card__front-hint">Hover to learn more</span>
+          </div>
+          <div class="ds-flip-card__back">
+            <span class="ds-flip-card__back-icon">🎨</span>
+            <span class="ds-flip-card__back-title">Theme Customisation</span>
+            <span class="ds-flip-card__back-desc">Six beautiful themes including Dark Premium, Feminine Pastel, Ocean Blue, and more.</span>
+            <a href="#" class="ds-flip-card__back-link" onclick="event.stopPropagation();event.preventDefault();if(document.getElementById('bt-fab'))document.getElementById('bt-fab').click();">Change Theme →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="ds-cta"><div class="ds-cta__inner"><h2>Ready to bloom?</h2><p>Join thousands of women taking charge of their health with BloomCare — free, private, and always with you.</p><div class="ds-cta__btns"><a href="signup.html" class="ds-btn-white">Create Free Account</a><a href="index.html" class="ds-btn-ghost">Back to Home</a></div></div></section>
+
+<!-- Footer -->
+<footer class="ds-footer">
+  <div class="ds-footer__grid">
+    <div class="ds-footer__brand"><div class="ds-footer__logo">🌸 BloomCare</div><p>A women's health companion built with care. Track, learn, and grow — all in your browser, all private.</p></div>
+    <div class="ds-footer__col"><h4>Platform</h4><a href="dashboard.html">Dashboard</a><a href="pregnancy.html">Pregnancy</a><a href="period.html">Period Tracker</a><a href="nutrition.html">Nutrition</a><a href="wellness.html">Wellness</a></div>
+    <div class="ds-footer__col"><h4>Account</h4><a href="auth.html">Sign In</a><a href="signup.html">Create Account</a></div>
+    <div class="ds-footer__col"><h4>Company</h4><a href="#">About</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+  <div class="ds-footer__bottom"><span>© 2026 BloomCare. All rights reserved.</span><span>Made with 🌸 for women's health</span></div>
+</footer>
+
+<script src="ai-chat.js"></script><script src="reminder.js"></script><script src="theme.js"></script>
+<script>
+  var nav=document.getElementById('ds-nav'),hb=document.getElementById('ds-hamburger'),mm=document.getElementById('ds-mobile');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40);},{passive:true});
+  hb.addEventListener('click',function(){var o=mm.classList.toggle('open');hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',String(o));});
+  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');hb.classList.remove('open');});});
+  var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');ro.unobserve(x.target);}});},{threshold:.12});
+  document.querySelectorAll('.ds-reveal').forEach(function(el){ro.observe(el);});
+  /* Flip card: tap/keyboard toggle */
+  document.querySelectorAll('.ds-flip-card').forEach(function(card){
+    card.addEventListener('click',function(){ card.classList.toggle('flipped'); });
+    card.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); card.classList.toggle('flipped'); }
+    });
+    var link=card.querySelector('.ds-flip-card__back-link');
+    if(link){ link.addEventListener('click',function(e){ e.stopPropagation(); }); }
+  });
+</script>
+</body>
+</html>

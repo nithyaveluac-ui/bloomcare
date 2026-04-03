@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloomCare — Women's Health Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="bloomcare-ds.css" />
+  <style>
+    /* ============================================================
+       BloomCare Landing Page — Scoped styles (prefix: lp-)
+       Zero conflicts with style.css
+    ============================================================ */
+
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+      background: #fdf4f9;
+      color: #1a0a2e;
+      overflow-x: hidden;
+    }
+
+    /* ── CSS custom properties ── */
+    :root {
+      --lp-pink:        #ff4d8d;
+      --lp-pink-dark:   #e0006e;
+      --lp-purple:      #a64dff;
+      --lp-purple-dark: #7c00e0;
+      --lp-grad:        linear-gradient(135deg, #ff4d8d 0%, #a64dff 100%);
+      --lp-grad-soft:   linear-gradient(135deg, #fff0f6 0%, #f3e8ff 100%);
+      --lp-text:        #1a0a2e;
+      --lp-muted:       #6b4f7a;
+      --lp-surface:     rgba(255,255,255,0.72);
+      --lp-radius:      20px;
+      --lp-radius-sm:   12px;
+      --lp-shadow:      0 8px 40px rgba(166,77,255,0.18);
+      --lp-shadow-sm:   0 4px 16px rgba(166,77,255,0.12);
+      --lp-transition:  0.3s ease;
+    }
+
+    /* ── Keyframes ── */
+    @keyframes lpFadeUp    { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes lpFadeIn    { from { opacity:0; } to { opacity:1; } }
+    @keyframes lpFloat     { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-18px) rotate(4deg); } }
+    @keyframes lpFloatAlt  { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(14px) rotate(-3deg); } }
+    @keyframes lpPulseRing { 0% { transform:scale(1); opacity:.7; } 100% { transform:scale(1.9); opacity:0; } }
+    @keyframes lpGlow      { 0%,100% { box-shadow:0 0 20px rgba(255,77,141,.4); } 50% { box-shadow:0 0 40px rgba(166,77,255,.6); } }
+    @keyframes lpSlideDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes lpCountUp   { from { opacity:0; transform:scale(.8); } to { opacity:1; transform:scale(1); } }
+    @keyframes lpBlobSpin  { from { transform:rotate(0deg) scale(1); } to { transform:rotate(360deg) scale(1.05); } }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    .lp-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,77,141,0.1);
+      transition: box-shadow var(--lp-transition), background var(--lp-transition);
+    }
+    .lp-nav.scrolled {
+      box-shadow: 0 4px 32px rgba(166,77,255,0.12);
+      background: rgba(255,255,255,0.96);
+    }
+
+    /* Logo */
+    .lp-nav__logo {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 1.4rem; font-weight: 800; text-decoration: none;
+      background: var(--lp-grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      flex-shrink: 0;
+    }
+    .lp-nav__logo-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--lp-grad);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255,77,141,0.35);
+    }
+
+    /* Links */
+    .lp-nav__links {
+      display: flex; align-items: center; gap: 4px;
+      list-style: none;
+    }
+    .lp-nav__links a {
+      padding: 8px 16px; font-size: .875rem; font-weight: 600;
+      color: var(--lp-muted); text-decoration: none; border-radius: 8px;
+      transition: color var(--lp-transition), background var(--lp-transition);
+      position: relative;
+    }
+    .lp-nav__links a::after {
+      content: ''; position: absolute; bottom: 4px; left: 50%; right: 50%;
+      height: 2px; background: var(--lp-grad); border-radius: 1px;
+      transition: left var(--lp-transition), right var(--lp-transition);
+    }
+    .lp-nav__links a:hover { color: var(--lp-pink); background: rgba(255,77,141,0.06); }
+    .lp-nav__links a:hover::after { left: 16px; right: 16px; }
+
+    /* CTA button */
+    .lp-nav__cta {
+      padding: 10px 24px; border-radius: 50px;
+      background: var(--lp-grad); color: #fff; border: none;
+      font-family: 'Poppins', sans-serif; font-size: .875rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(255,77,141,0.35);
+      transition: transform var(--lp-transition), box-shadow var(--lp-transition);
+    }
+    .lp-nav__cta:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 8px 28px rgba(255,77,141,0.5);
+      color: #fff; text-decoration: none;
+    }
+
+    /* Hamburger */
+    .lp-nav__hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .lp-nav__hamburger span {
+      display: block; width: 24px; height: 2.5px; border-radius: 2px;
+      background: var(--lp-pink);
+      transition: transform var(--lp-transition), opacity var(--lp-transition);
+    }
+    .lp-nav__hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .lp-nav__hamburger.open span:nth-child(2) { opacity: 0; }
+    .lp-nav__hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .lp-nav__mobile {
+      display: none; position: fixed; top: 72px; left: 0; right: 0;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,77,141,0.1);
+      padding: 16px 24px 24px;
+      flex-direction: column; gap: 4px;
+      animation: lpSlideDown .25s ease;
+      z-index: 999;
+    }
+    .lp-nav__mobile.open { display: flex; }
+    .lp-nav__mobile a {
+      padding: 12px 16px; font-size: .95rem; font-weight: 600;
+      color: var(--lp-muted); text-decoration: none; border-radius: 10px;
+      transition: background var(--lp-transition), color var(--lp-transition);
+    }
+    .lp-nav__mobile a:hover { background: rgba(255,77,141,0.08); color: var(--lp-pink); }
+    .lp-nav__mobile .lp-nav__cta { margin-top: 8px; text-align: center; display: block; }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    .lp-hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 48px 60px;
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #fff0f6 0%, #f5e8ff 50%, #ffe8f4 100%);
+    }
+
+    /* Animated background blobs */
+    .lp-blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(60px); opacity: .35; pointer-events: none;
+    }
+    .lp-blob--1 {
+      width: 520px; height: 520px; top: -120px; right: -80px;
+      background: radial-gradient(circle, #ff4d8d, #a64dff);
+      animation: lpBlobSpin 18s linear infinite;
+    }
+    .lp-blob--2 {
+      width: 380px; height: 380px; bottom: -80px; left: -60px;
+      background: radial-gradient(circle, #a64dff, #ff4d8d);
+      animation: lpBlobSpin 24s linear infinite reverse;
+    }
+    .lp-blob--3 {
+      width: 260px; height: 260px; top: 40%; left: 40%;
+      background: radial-gradient(circle, #ffb3d1, #d4a0ff);
+      animation: lpFloat 8s ease-in-out infinite;
+    }
+
+    /* Hero inner layout */
+    .lp-hero__inner {
+      max-width: 1200px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+      position: relative; z-index: 1;
+    }
+
+    /* Left — text */
+    .lp-hero__left { animation: lpFadeUp .8s ease both; }
+    .lp-hero__badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,77,141,0.1); border: 1px solid rgba(255,77,141,0.25);
+      color: var(--lp-pink); font-size: .78rem; font-weight: 700;
+      padding: 6px 16px; border-radius: 50px; margin-bottom: 24px;
+      text-transform: uppercase; letter-spacing: .6px;
+    }
+    .lp-hero__badge span { font-size: .9rem; }
+    .lp-hero__title {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--lp-text); margin-bottom: 20px;
+    }
+    .lp-hero__title .lp-grad-text {
+      background: var(--lp-grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .lp-hero__desc {
+      font-size: 1.05rem; color: var(--lp-muted); line-height: 1.75;
+      max-width: 480px; margin-bottom: 36px;
+    }
+    .lp-hero__btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    /* Primary button */
+    .lp-btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: 50px;
+      background: var(--lp-grad); color: #fff; border: none;
+      font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+      box-shadow: 0 8px 28px rgba(255,77,141,0.4);
+      transition: transform var(--lp-transition), box-shadow var(--lp-transition);
+      animation: lpGlow 3s ease-in-out infinite;
+    }
+    .lp-btn-primary:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 40px rgba(255,77,141,0.55);
+      color: #fff; text-decoration: none;
+    }
+    .lp-btn-primary:active { transform: scale(.97); }
+
+    /* Outline button */
+    .lp-btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: 50px;
+      background: transparent; color: var(--lp-purple);
+      border: 2px solid var(--lp-purple);
+      font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+      transition: background var(--lp-transition), color var(--lp-transition), transform var(--lp-transition), box-shadow var(--lp-transition);
+    }
+    .lp-btn-outline:hover {
+      background: var(--lp-purple); color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(166,77,255,0.35);
+      text-decoration: none;
+    }
+
+    /* Right — glassmorphism card + shapes */
+    .lp-hero__right {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      animation: lpFadeUp .8s .2s ease both;
+    }
+    .lp-glass-card {
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+      border: 1.5px solid rgba(255,255,255,0.7);
+      border-radius: 28px;
+      padding: 36px 32px;
+      box-shadow: 0 16px 64px rgba(166,77,255,0.2), 0 2px 8px rgba(0,0,0,0.06);
+      width: 100%; max-width: 420px;
+      position: relative; z-index: 2;
+    }
+    .lp-glass-card__title {
+      font-size: 1.1rem; font-weight: 800; color: var(--lp-text); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    /* Stat rows inside glass card */
+    .lp-stat-row { display: flex; flex-direction: column; gap: 14px; }
+    .lp-stat-item {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.6); border-radius: 14px;
+      padding: 14px 16px; border: 1px solid rgba(255,77,141,0.12);
+      transition: transform var(--lp-transition), box-shadow var(--lp-transition);
+    }
+    .lp-stat-item:hover { transform: translateX(4px); box-shadow: var(--lp-shadow-sm); }
+    .lp-stat-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .lp-stat-icon--pink   { background: linear-gradient(135deg,#ffe0ee,#ffc0d8); }
+    .lp-stat-icon--purple { background: linear-gradient(135deg,#ede0ff,#d4b0ff); }
+    .lp-stat-icon--green  { background: linear-gradient(135deg,#e0ffe8,#b0f0c0); }
+    .lp-stat-icon--orange { background: linear-gradient(135deg,#fff0e0,#ffd4a0); }
+    .lp-stat-label { font-size: .78rem; color: var(--lp-muted); font-weight: 500; }
+    .lp-stat-value { font-size: 1rem; font-weight: 800; color: var(--lp-text); }
+
+    /* Floating shapes around card */
+    .lp-shape {
+      position: absolute; border-radius: 50%; pointer-events: none;
+    }
+    .lp-shape--1 {
+      width: 80px; height: 80px; top: -24px; right: -24px;
+      background: linear-gradient(135deg,#ff4d8d,#a64dff);
+      opacity: .7; animation: lpFloat 5s ease-in-out infinite;
+      box-shadow: 0 8px 24px rgba(255,77,141,0.4);
+    }
+    .lp-shape--2 {
+      width: 50px; height: 50px; bottom: 20px; left: -20px;
+      background: linear-gradient(135deg,#a64dff,#ff4d8d);
+      opacity: .6; animation: lpFloatAlt 6s ease-in-out infinite;
+    }
+    .lp-shape--3 {
+      width: 32px; height: 32px; top: 40%; right: -40px;
+      background: #ffb3d1; opacity: .8;
+      animation: lpFloat 7s ease-in-out infinite .5s;
+    }
+
+    /* ============================================================
+       STATS BAR
+    ============================================================ */
+    .lp-stats {
+      background: #fff;
+      border-top: 1px solid rgba(255,77,141,0.1);
+      border-bottom: 1px solid rgba(255,77,141,0.1);
+      padding: 32px 48px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+    }
+    .lp-stats__item {
+      flex: 1; min-width: 160px; text-align: center;
+      padding: 16px 24px;
+      border-right: 1px solid rgba(255,77,141,0.12);
+    }
+    .lp-stats__item:last-child { border-right: none; }
+    .lp-stats__num {
+      font-size: 2rem; font-weight: 900;
+      background: var(--lp-grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1;
+    }
+    .lp-stats__label { font-size: .78rem; color: var(--lp-muted); font-weight: 600; margin-top: 4px; }
+
+    /* ============================================================
+       SECTION SHARED
+    ============================================================ */
+    .lp-section { padding: 96px 48px; }
+    .lp-section--alt { background: linear-gradient(135deg,#fff0f6 0%,#f5e8ff 100%); }
+    .lp-section__inner { max-width: 1200px; margin: 0 auto; }
+    .lp-section__eyebrow {
+      display: inline-block; background: rgba(255,77,141,0.1);
+      color: var(--lp-pink); font-size: .72rem; font-weight: 700;
+      padding: 4px 14px; border-radius: 50px;
+      text-transform: uppercase; letter-spacing: .6px; margin-bottom: 14px;
+    }
+    .lp-section__title {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800;
+      color: var(--lp-text); margin-bottom: 12px; line-height: 1.2;
+    }
+    .lp-section__sub {
+      font-size: 1rem; color: var(--lp-muted); max-width: 560px; line-height: 1.7;
+      margin-bottom: 52px;
+    }
+
+    /* ============================================================
+       FEATURES GRID
+    ============================================================ */
+    .lp-features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .lp-feature-card {
+      background: #fff; border-radius: var(--lp-radius);
+      border: 1.5px solid rgba(255,77,141,0.1);
+      padding: 32px 28px;
+      box-shadow: var(--lp-shadow-sm);
+      transition: transform var(--lp-transition), box-shadow var(--lp-transition), border-color var(--lp-transition);
+      position: relative; overflow: hidden;
+    }
+    .lp-feature-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: var(--lp-grad); border-radius: var(--lp-radius) var(--lp-radius) 0 0;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform var(--lp-transition);
+    }
+    .lp-feature-card:hover { transform: translateY(-6px); box-shadow: var(--lp-shadow); border-color: rgba(255,77,141,0.2); }
+    .lp-feature-card:hover::before { transform: scaleX(1); }
+    .lp-feature-card__icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; margin-bottom: 18px;
+    }
+    .lp-feature-card__title { font-size: 1.05rem; font-weight: 700; color: var(--lp-text); margin-bottom: 8px; }
+    .lp-feature-card__desc { font-size: .875rem; color: var(--lp-muted); line-height: 1.65; margin-bottom: 18px; }
+    .lp-feature-card__link {
+      font-size: .82rem; font-weight: 700; color: var(--lp-pink);
+      text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+      transition: gap var(--lp-transition);
+    }
+    .lp-feature-card__link:hover { gap: 8px; text-decoration: none; }
+
+    /* ============================================================
+       HOW IT WORKS
+    ============================================================ */
+    .lp-hiw-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px;
+    }
+    .lp-hiw-step {
+      text-align: center; padding: 32px 20px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(12px);
+      border-radius: var(--lp-radius);
+      border: 1.5px solid rgba(255,255,255,0.8);
+      box-shadow: var(--lp-shadow-sm);
+      transition: transform var(--lp-transition), box-shadow var(--lp-transition);
+    }
+    .lp-hiw-step:hover { transform: translateY(-4px); box-shadow: var(--lp-shadow); }
+    .lp-hiw-step__num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--lp-grad); color: #fff;
+      font-size: 1.1rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      box-shadow: 0 4px 16px rgba(255,77,141,0.35);
+    }
+    .lp-hiw-step__icon { font-size: 2rem; margin-bottom: 12px; }
+    .lp-hiw-step__title { font-size: 1rem; font-weight: 700; color: var(--lp-text); margin-bottom: 8px; }
+    .lp-hiw-step__desc { font-size: .84rem; color: var(--lp-muted); line-height: 1.6; }
+
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    .lp-testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .lp-testi-card {
+      background: #fff; border-radius: var(--lp-radius);
+      border: 1.5px solid rgba(255,77,141,0.1);
+      padding: 28px 24px; box-shadow: var(--lp-shadow-sm);
+      transition: transform var(--lp-transition), box-shadow var(--lp-transition);
+    }
+    .lp-testi-card:hover { transform: translateY(-4px); box-shadow: var(--lp-shadow); }
+    .lp-testi-card__stars { color: #f59e0b; font-size: 1rem; margin-bottom: 12px; letter-spacing: 2px; }
+    .lp-testi-card__text { font-size: .9rem; color: var(--lp-text); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+    .lp-testi-card__author { display: flex; align-items: center; gap: 12px; }
+    .lp-testi-card__avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--lp-grad); display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem; flex-shrink: 0;
+    }
+    .lp-testi-card__name { font-size: .875rem; font-weight: 700; color: var(--lp-text); }
+    .lp-testi-card__role { font-size: .75rem; color: var(--lp-muted); }
+
+    /* ============================================================
+       CTA BANNER
+    ============================================================ */
+    .lp-cta {
+      background: var(--lp-grad);
+      padding: 96px 48px; text-align: center; position: relative; overflow: hidden;
+    }
+    .lp-cta::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .lp-cta__inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+    .lp-cta h2 { font-size: clamp(1.8rem,4vw,2.8rem); font-weight: 900; color: #fff; margin-bottom: 16px; }
+    .lp-cta p { font-size: 1.05rem; color: rgba(255,255,255,.88); margin-bottom: 36px; line-height: 1.7; }
+    .lp-cta__btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .lp-btn-white {
+      padding: 14px 32px; border-radius: 50px; background: #fff;
+      color: var(--lp-pink); border: none;
+      font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.18);
+      transition: transform var(--lp-transition), box-shadow var(--lp-transition);
+    }
+    .lp-btn-white:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(0,0,0,0.25); color: var(--lp-pink); text-decoration: none; }
+    .lp-btn-ghost {
+      padding: 14px 32px; border-radius: 50px; background: transparent;
+      color: #fff; border: 2px solid rgba(255,255,255,0.6);
+      font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+      transition: background var(--lp-transition), border-color var(--lp-transition), transform var(--lp-transition);
+    }
+    .lp-btn-ghost:hover { background: rgba(255,255,255,0.15); border-color: #fff; transform: translateY(-3px); color: #fff; text-decoration: none; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .lp-footer {
+      background: #0f0a14; color: rgba(255,255,255,0.65);
+      padding: 64px 48px 28px;
+    }
+    .lp-footer__grid {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+      margin-bottom: 48px;
+    }
+    .lp-footer__brand-logo {
+      font-size: 1.3rem; font-weight: 800; margin-bottom: 12px;
+      background: var(--lp-grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .lp-footer__brand p { font-size: .85rem; line-height: 1.7; max-width: 260px; }
+    .lp-footer__col h4 {
+      font-size: .82rem; font-weight: 700; color: #fff;
+      text-transform: uppercase; letter-spacing: .5px; margin-bottom: 16px;
+    }
+    .lp-footer__col a {
+      display: block; font-size: .85rem; color: rgba(255,255,255,0.55);
+      text-decoration: none; margin-bottom: 10px;
+      transition: color var(--lp-transition);
+    }
+    .lp-footer__col a:hover { color: var(--lp-pink); text-decoration: none; }
+    .lp-footer__bottom {
+      max-width: 1200px; margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; font-size: .8rem;
+    }
+
+    /* ============================================================
+       FLOATING SOS BUTTON — positioned bottom-LEFT via style.css
+       (overrides applied in StyleUI 10 block)
+    ============================================================ */
+    #lp-sos {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg,#ff4d4d,#ff0000);
+      color: #fff; border: none; font-size: 1.1rem; font-weight: 800;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(255,0,0,0.45);
+      transition: transform var(--lp-transition), box-shadow var(--lp-transition);
+    }
+    #lp-sos:hover { transform: scale(1.12); box-shadow: 0 8px 28px rgba(255,0,0,0.55); }
+    .lp-sos-ring {
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 2px solid rgba(255,77,77,0.6);
+      pointer-events: none;
+      animation: lpPulseRing 2s ease-out infinite;
+    }
+    .lp-sos-ring:nth-child(2) { animation-delay: .6s; }
+    .lp-sos-ring:nth-child(3) { animation-delay: 1.2s; }
+
+    /* ============================================================
+       SCROLL REVEAL
+    ============================================================ */
+    .lp-reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .lp-reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .lp-nav { padding: 0 24px; }
+      .lp-hero { padding: 100px 24px 60px; }
+      .lp-section { padding: 72px 24px; }
+      .lp-hero__inner { gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .lp-nav__links, .lp-nav__cta { display: none; }
+      .lp-nav__hamburger { display: flex; }
+      .lp-hero__inner { grid-template-columns: 1fr; }
+      .lp-hero__right { display: none; }
+      .lp-hero { padding: 100px 20px 60px; text-align: center; }
+      .lp-hero__btns { justify-content: center; }
+      .lp-hero__desc { margin-left: auto; margin-right: auto; }
+      .lp-stats { padding: 24px 16px; }
+      .lp-stats__item { min-width: 120px; }
+      .lp-section { padding: 56px 20px; }
+      .lp-footer__grid { grid-template-columns: 1fr 1fr; }
+      .lp-cta { padding: 64px 20px; }
+    }
+    @media (max-width: 480px) {
+      .lp-footer__grid { grid-template-columns: 1fr; }
+      .lp-hero__title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav class="ds-nav" id="ds-nav" aria-label="Main navigation">
+  <a href="index.html" class="ds-nav__logo">
+    <div class="ds-nav__logo-icon">🌸</div>BloomCare
+  </a>
+  <ul class="ds-nav__links">
+    <li><a href="#hero" class="active">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="pregnancy.html">Pregnancy</a></li>
+    <li><a href="period.html">Period Tracker</a></li>
+    <li><a href="features.html">Features</a></li>
+    <li><a href="stories.html">Stories</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+    <button class="ds-nav__hamburger" id="ds-hamburger" type="button" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="ds-nav__mobile" id="ds-mobile">
+  <a href="#hero">🏠 Home</a>
+  <a href="dashboard.html">📊 Dashboard</a>
+  <a href="pregnancy.html">🤰 Pregnancy</a>
+  <a href="period.html">📅 Period Tracker</a>
+  <a href="features.html">⚡ Features</a>
+  <a href="stories.html">📖 Stories</a>
+  <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+</div>
+
+<!-- ============================================================
+     HERO SECTION
+============================================================ -->
+<section class="lp-hero" id="hero" aria-labelledby="lp-hero-title">
+  <!-- Background blobs -->
+  <div class="lp-blob lp-blob--1" aria-hidden="true"></div>
+  <div class="lp-blob lp-blob--2" aria-hidden="true"></div>
+  <div class="lp-blob lp-blob--3" aria-hidden="true"></div>
+
+  <div class="lp-hero__inner">
+    <!-- Left: text -->
+    <div class="lp-hero__left">
+      <div class="lp-hero__badge">
+        <span>🌸</span> Women's Health Companion
+      </div>
+      <h1 class="lp-hero__title" id="lp-hero-title">
+        Your Health Journey,<br>
+        <span class="lp-grad-text">Beautifully Guided</span>
+      </h1>
+      <p class="lp-hero__desc">
+        Track your pregnancy, cycle, nutrition, and wellness — all in one private, elegant space designed just for you.
+      </p>
+      <div class="lp-hero__btns">
+        <a href="signup.html" class="lp-btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Get Started
+        </a>
+        <a href="#features" class="lp-btn-outline">
+          Explore Features
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: glassmorphism card -->
+    <div class="lp-hero__right">
+      <div class="lp-shape lp-shape--1" aria-hidden="true"></div>
+      <div class="lp-shape lp-shape--2" aria-hidden="true"></div>
+      <div class="lp-shape lp-shape--3" aria-hidden="true"></div>
+
+      <div class="lp-glass-card">
+        <div class="lp-glass-card__title">
+          <span>📊</span> Your Health at a Glance
+        </div>
+        <div class="lp-stat-row">
+          <div class="lp-stat-item">
+            <div class="lp-stat-icon lp-stat-icon--pink">🤰</div>
+            <div>
+              <div class="lp-stat-label">Pregnancy Tracker</div>
+              <div class="lp-stat-value">Week 24 · 2nd Trimester</div>
+            </div>
+          </div>
+          <div class="lp-stat-item">
+            <div class="lp-stat-icon lp-stat-icon--purple">📅</div>
+            <div>
+              <div class="lp-stat-label">Next Period</div>
+              <div class="lp-stat-value">In 12 days</div>
+            </div>
+          </div>
+          <div class="lp-stat-item">
+            <div class="lp-stat-icon lp-stat-icon--green">🥗</div>
+            <div>
+              <div class="lp-stat-label">Daily Calories</div>
+              <div class="lp-stat-value">1,840 kcal target</div>
+            </div>
+          </div>
+          <div class="lp-stat-item">
+            <div class="lp-stat-icon lp-stat-icon--orange">🔥</div>
+            <div>
+              <div class="lp-stat-label">Wellness Streak</div>
+              <div class="lp-stat-value">7 days 🎉</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS BAR
+============================================================ -->
+<div class="lp-stats" role="region" aria-label="Platform statistics">
+  <div class="lp-stats__item">
+    <div class="lp-stats__num" data-target="50000">0</div>
+    <div class="lp-stats__label">Active Users</div>
+  </div>
+  <div class="lp-stats__item">
+    <div class="lp-stats__num">6</div>
+    <div class="lp-stats__label">Health Modules</div>
+  </div>
+  <div class="lp-stats__item">
+    <div class="lp-stats__num">40</div>
+    <div class="lp-stats__label">Pregnancy Weeks</div>
+  </div>
+  <div class="lp-stats__item">
+    <div class="lp-stats__num">4.9★</div>
+    <div class="lp-stats__label">User Rating</div>
+  </div>
+  <div class="lp-stats__item">
+    <div class="lp-stats__num">100%</div>
+    <div class="lp-stats__label">Private & Secure</div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FEATURES SECTION
+============================================================ -->
+<section class="lp-section" id="features" aria-labelledby="lp-features-title">
+  <div class="lp-section__inner">
+    <span class="lp-section__eyebrow">Features</span>
+    <h2 class="lp-section__title" id="lp-features-title">Everything you need, in one place</h2>
+    <p class="lp-section__sub">Six powerful modules built around your health, your cycle, and your wellbeing.</p>
+
+    <div class="ds-flip-grid">
+
+      <div class="ds-flip-card lp-reveal" role="button" tabindex="0" aria-label="Pregnancy Tracker — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front"><span class="ds-flip-card__front-icon">🤰</span><span class="ds-flip-card__front-title">Pregnancy Tracker</span><span class="ds-flip-card__front-hint">Hover to learn more</span></div>
+          <div class="ds-flip-card__back"><span class="ds-flip-card__back-icon">🤰</span><span class="ds-flip-card__back-title">Pregnancy Tracker</span><span class="ds-flip-card__back-desc">Week-by-week baby development, trimester tips, diet suggestions, and health guidance for all 40 weeks.</span><a href="pregnancy.html" class="ds-flip-card__back-link">Explore →</a></div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card lp-reveal" style="transition-delay:.08s" role="button" tabindex="0" aria-label="Period Tracker — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front"><span class="ds-flip-card__front-icon">📅</span><span class="ds-flip-card__front-title">Period Tracker</span><span class="ds-flip-card__front-hint">Hover to learn more</span></div>
+          <div class="ds-flip-card__back"><span class="ds-flip-card__back-icon">📅</span><span class="ds-flip-card__back-title">Period Tracker</span><span class="ds-flip-card__back-desc">Predict your next period, find your fertility window, and log cycle data with ease.</span><a href="period.html" class="ds-flip-card__back-link">Explore →</a></div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card lp-reveal" style="transition-delay:.16s" role="button" tabindex="0" aria-label="Nutrition Guide — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front"><span class="ds-flip-card__front-icon">🥗</span><span class="ds-flip-card__front-title">Nutrition Guide</span><span class="ds-flip-card__front-hint">Hover to learn more</span></div>
+          <div class="ds-flip-card__back"><span class="ds-flip-card__back-icon">🥗</span><span class="ds-flip-card__back-title">Nutrition Guide</span><span class="ds-flip-card__back-desc">Personalised calorie and macro targets using the Mifflin-St Jeor formula, adjusted for your goals.</span><a href="nutrition.html" class="ds-flip-card__back-link">Explore →</a></div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card lp-reveal" style="transition-delay:.24s" role="button" tabindex="0" aria-label="Wellness and Yoga — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front"><span class="ds-flip-card__front-icon">🧘</span><span class="ds-flip-card__front-title">Wellness &amp; Yoga</span><span class="ds-flip-card__front-hint">Hover to learn more</span></div>
+          <div class="ds-flip-card__back"><span class="ds-flip-card__back-icon">🧘</span><span class="ds-flip-card__back-title">Wellness &amp; Yoga</span><span class="ds-flip-card__back-desc">Mood-based yoga poses, guided breathing, daily routines, and a mental wellness check-in.</span><a href="wellness.html" class="ds-flip-card__back-link">Explore →</a></div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card lp-reveal" style="transition-delay:.32s" role="button" tabindex="0" aria-label="Emergency Button — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front"><span class="ds-flip-card__front-icon">🆘</span><span class="ds-flip-card__front-title">Emergency Button</span><span class="ds-flip-card__front-hint">Hover to learn more</span></div>
+          <div class="ds-flip-card__back"><span class="ds-flip-card__back-icon">🆘</span><span class="ds-flip-card__back-title">Emergency Button</span><span class="ds-flip-card__back-desc">One-tap access to your saved emergency contact or emergency services — always visible on every page.</span><a href="dashboard.html" class="ds-flip-card__back-link">Go to Dashboard →</a></div>
+        </div>
+      </div>
+
+      <div class="ds-flip-card lp-reveal" style="transition-delay:.4s" role="button" tabindex="0" aria-label="AI Health Assistant — tap to flip">
+        <div class="ds-flip-card__inner">
+          <div class="ds-flip-card__front"><span class="ds-flip-card__front-icon">💬</span><span class="ds-flip-card__front-title">AI Health Assistant</span><span class="ds-flip-card__front-hint">Hover to learn more</span></div>
+          <div class="ds-flip-card__back"><span class="ds-flip-card__back-icon">💬</span><span class="ds-flip-card__back-title">AI Health Assistant</span><span class="ds-flip-card__back-desc">Ask health questions anytime via the floating chat widget — available on every page, always ready.</span><a href="#" class="ds-flip-card__back-link" onclick="event.stopPropagation();event.preventDefault();if(window.toggleChat)toggleChat();">Chat Now →</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     HOW IT WORKS
+============================================================ -->
+<section class="lp-section lp-section--alt" aria-labelledby="lp-hiw-title">
+  <div class="lp-section__inner">
+    <span class="lp-section__eyebrow">How It Works</span>
+    <h2 class="lp-section__title" id="lp-hiw-title">Up and running in minutes</h2>
+    <p class="lp-section__sub">Four simple steps to start your personalised health journey.</p>
+    <div class="lp-hiw-grid">
+      <div class="lp-hiw-step lp-reveal">
+        <div class="lp-hiw-step__num">1</div>
+        <div class="lp-hiw-step__icon">📝</div>
+        <div class="lp-hiw-step__title">Create your account</div>
+        <div class="lp-hiw-step__desc">Sign up with your name, email, and emergency contact in under a minute.</div>
+      </div>
+      <div class="lp-hiw-step lp-reveal" style="transition-delay:.1s">
+        <div class="lp-hiw-step__num">2</div>
+        <div class="lp-hiw-step__icon">🎯</div>
+        <div class="lp-hiw-step__title">Choose your modules</div>
+        <div class="lp-hiw-step__desc">Pick the health areas that matter most — pregnancy, cycle, nutrition, or wellness.</div>
+      </div>
+      <div class="lp-hiw-step lp-reveal" style="transition-delay:.2s">
+        <div class="lp-hiw-step__num">3</div>
+        <div class="lp-hiw-step__icon">📊</div>
+        <div class="lp-hiw-step__title">Track &amp; discover</div>
+        <div class="lp-hiw-step__desc">Log your data and get personalised insights, predictions, and recommendations.</div>
+      </div>
+      <div class="lp-hiw-step lp-reveal" style="transition-delay:.3s">
+        <div class="lp-hiw-step__num">4</div>
+        <div class="lp-hiw-step__icon">🌱</div>
+        <div class="lp-hiw-step__title">Grow your streak</div>
+        <div class="lp-hiw-step__desc">Build daily wellness habits and watch your engagement streak grow over time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section class="lp-section" id="stories" aria-labelledby="lp-testi-title">
+  <div class="lp-section__inner">
+    <span class="lp-section__eyebrow">Stories</span>
+    <h2 class="lp-section__title" id="lp-testi-title">Loved by women everywhere</h2>
+    <p class="lp-section__sub">Real stories from real users who made BloomCare part of their daily routine.</p>
+    <div class="lp-testi-grid">
+      <div class="lp-testi-card lp-reveal">
+        <div class="lp-testi-card__stars">★★★★★</div>
+        <p class="lp-testi-card__text">"The pregnancy tracker is incredible. Week-by-week milestones and diet tips kept me informed and calm throughout my entire pregnancy."</p>
+        <div class="lp-testi-card__author">
+          <div class="lp-testi-card__avatar">👩</div>
+          <div><div class="lp-testi-card__name">Amara O.</div><div class="lp-testi-card__role">First-time mum, 28</div></div>
+        </div>
+      </div>
+      <div class="lp-testi-card lp-reveal" style="transition-delay:.1s">
+        <div class="lp-testi-card__stars">★★★★★</div>
+        <p class="lp-testi-card__text">"I finally understand my cycle. The period tracker predicted my next period perfectly and the pain relief tips actually helped!"</p>
+        <div class="lp-testi-card__author">
+          <div class="lp-testi-card__avatar">👩‍🦱</div>
+          <div><div class="lp-testi-card__name">Sofia M.</div><div class="lp-testi-card__role">Fitness enthusiast, 24</div></div>
+        </div>
+      </div>
+      <div class="lp-testi-card lp-reveal" style="transition-delay:.2s">
+        <div class="lp-testi-card__stars">★★★★★</div>
+        <p class="lp-testi-card__text">"The wellness module is my daily ritual now. Mood-based yoga and the breathing exercise have genuinely reduced my anxiety."</p>
+        <div class="lp-testi-card__author">
+          <div class="lp-testi-card__avatar">👩‍🦰</div>
+          <div><div class="lp-testi-card__name">Priya K.</div><div class="lp-testi-card__role">Yoga practitioner, 31</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA BANNER
+============================================================ -->
+<section class="lp-cta" aria-labelledby="lp-cta-title">
+  <div class="lp-cta__inner">
+    <h2 id="lp-cta-title">Ready to bloom?</h2>
+    <p>Join thousands of women taking charge of their health with BloomCare — free, private, and always with you.</p>
+    <div class="lp-cta__btns">
+      <a href="signup.html" class="lp-btn-white">Create Free Account</a>
+      <a href="pregnancy.html" class="lp-btn-ghost">Explore Pregnancy Care</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="lp-footer">
+  <div class="lp-footer__grid">
+    <div class="lp-footer__brand">
+      <div class="lp-footer__brand-logo">🌸 BloomCare</div>
+      <p>A women's health companion built with care. Track, learn, and grow — all in your browser, all private.</p>
+    </div>
+    <div class="lp-footer__col">
+      <h4>Platform</h4>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="pregnancy.html">Pregnancy Tracker</a>
+      <a href="period.html">Period Tracker</a>
+      <a href="nutrition.html">Nutrition Guide</a>
+      <a href="wellness.html">Wellness &amp; Yoga</a>
+    </div>
+    <div class="lp-footer__col">
+      <h4>Account</h4>
+      <a href="auth.html">Sign In</a>
+      <a href="signup.html">Create Account</a>
+      <a href="dashboard.html">AI Assistant</a>
+    </div>
+    <div class="lp-footer__col">
+      <h4>Company</h4>
+      <a href="#">About BloomCare</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Contact Us</a>
+    </div>
+  </div>
+  <div class="lp-footer__bottom">
+    <span>© 2026 BloomCare. All rights reserved.</span>
+    <span>Made with 🌸 for women's health</span>
+  </div>
+</footer>
+
+<!-- Floating SOS button -->
+<div class="lp-sos-ring" aria-hidden="true"></div>
+<div class="lp-sos-ring" aria-hidden="true"></div>
+<button id="lp-sos" type="button" aria-label="Emergency SOS">🆘</button>
+
+<script src="ai-chat.js"></script>
+<script src="reminder.js"></script>
+<script src="theme.js"></script>
+<script>
+  /* ── Navbar scroll effect ── */
+  var nav = document.getElementById('ds-nav');
+  window.addEventListener('scroll', function () {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  /* ── Hamburger menu ── */
+  var hamburger = document.getElementById('ds-hamburger');
+  var mobileMenu = document.getElementById('ds-mobile');
+  hamburger.addEventListener('click', function () {
+    var open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', String(open));
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ── Scroll reveal ── */
+  var revealEls = document.querySelectorAll('.lp-reveal');
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function (el) { revealObserver.observe(el); });
+
+  /* ── Flip cards ── */
+  document.querySelectorAll('.ds-flip-card').forEach(function(card){
+    card.addEventListener('click', function(){ card.classList.toggle('flipped'); });
+    card.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); card.classList.toggle('flipped'); }
+    });
+    var link = card.querySelector('.ds-flip-card__back-link');
+    if(link){ link.addEventListener('click', function(e){ e.stopPropagation(); }); }
+  });
+
+  /* ── Animated counter for stats ── */
+  var counterEls = document.querySelectorAll('[data-target]');
+  var counterObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el = entry.target;
+      var target = parseInt(el.dataset.target, 10);
+      var start = 0; var duration = 1800;
+      var step = Math.ceil(target / (duration / 16));
+      var timer = setInterval(function () {
+        start += step;
+        if (start >= target) { el.textContent = (target / 1000).toFixed(0) + 'K+'; clearInterval(timer); }
+        else { el.textContent = (start / 1000).toFixed(0) + 'K+'; }
+      }, 16);
+      counterObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counterEls.forEach(function (el) { counterObserver.observe(el); });
+
+  /* ── SOS button ── */
+  document.getElementById('lp-sos').addEventListener('click', function () {
+    if (typeof window.sosOpen === 'function') { window.sosOpen(); }
+    else { alert('Please log in to use the emergency feature.'); }
+  });
+
+  /* ── Smooth scroll for anchor links ── */
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = this.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>

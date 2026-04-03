@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stories — BloomCare</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="bloomcare-ds.css" />
+  <style>
+    .stories-hero-right { display:flex; flex-direction:column; gap:14px; animation: dsFadeUp .8s .2s ease both; }
+    .story-preview-card { background:rgba(255,255,255,.6); backdrop-filter:blur(20px); border:1.5px solid rgba(255,255,255,.75); border-radius:16px; padding:16px 18px; display:flex; align-items:center; gap:14px; box-shadow:0 8px 28px rgba(166,77,255,.12); transition:transform .25s; }
+    .story-preview-card:hover { transform:translateX(6px); }
+    .story-preview-card .spc-icon { font-size:1.8rem; flex-shrink:0; }
+    .story-preview-card .spc-title { font-size:.88rem; font-weight:700; color:#1a0a2e; }
+    .story-preview-card .spc-meta { font-size:.72rem; color:#6b4f7a; margin-top:2px; }
+    .filter-bar { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px; }
+    .filter-btn { padding:8px 18px; border-radius:50px; border:1.5px solid rgba(255,77,141,.25); background:transparent; color:#6b4f7a; font-family:inherit; font-size:.82rem; font-weight:700; cursor:pointer; transition:background .22s,color .22s,border-color .22s; }
+    .filter-btn:hover,.filter-btn.active { background:linear-gradient(135deg,#ff4d8d,#a64dff); color:#fff; border-color:transparent; }
+  </style>
+</head>
+<body>
+
+<nav class="ds-nav" id="ds-nav">
+  <a href="index.html" class="ds-nav__logo"><div class="ds-nav__logo-icon">🌸</div>BloomCare</a>
+  <ul class="ds-nav__links">
+    <li><a href="index.html">Home</a></li><li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="pregnancy.html">Pregnancy</a></li><li><a href="period.html">Period Tracker</a></li>
+    <li><a href="features.html">Features</a></li><li><a href="stories.html" class="active">Stories</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+    <button class="ds-nav__hamburger" id="ds-hamburger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ds-nav__mobile" id="ds-mobile">
+  <a href="index.html">🏠 Home</a><a href="dashboard.html">📊 Dashboard</a>
+  <a href="pregnancy.html">🤰 Pregnancy</a><a href="period.html">📅 Period Tracker</a>
+  <a href="features.html">⚡ Features</a><a href="stories.html">📖 Stories</a>
+  <a href="dashboard.html" class="ds-nav__cta">Dashboard →</a>
+</div>
+
+<!-- Hero -->
+<section class="ds-hero ds-hero--short" aria-labelledby="stories-title">
+  <div class="ds-blob ds-blob--1"></div><div class="ds-blob ds-blob--2"></div>
+  <div class="ds-hero__inner">
+    <div class="ds-hero__left">
+      <div class="ds-hero__badge"><span>📖</span> Real Stories</div>
+      <h1 class="ds-hero__title" id="stories-title">Loved by women<br><span class="ds-grad-text">everywhere</span></h1>
+      <p class="ds-hero__desc">Real stories, tips, and experiences from our community of women taking charge of their health.</p>
+      <div class="ds-hero__btns">
+        <a href="signup.html" class="ds-btn-primary">Join the Community</a>
+        <a href="#blog-grid" class="ds-btn-outline">Read Stories</a>
+      </div>
+    </div>
+    <div class="stories-hero-right">
+      <div class="story-preview-card"><span class="spc-icon">🤰</span><div><div class="spc-title">"BloomCare changed my pregnancy journey"</div><div class="spc-meta">Amara O. · Pregnancy</div></div></div>
+      <div class="story-preview-card"><span class="spc-icon">📅</span><div><div class="spc-title">"I finally understand my cycle"</div><div class="spc-meta">Sofia M. · Period Tracker</div></div></div>
+      <div class="story-preview-card"><span class="spc-icon">🧘</span><div><div class="spc-title">"Yoga reduced my anxiety completely"</div><div class="spc-meta">Priya K. · Wellness</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog grid -->
+<section class="ds-section" id="blog-grid" aria-labelledby="blog-title">
+  <div class="ds-section__inner">
+    <span class="ds-eyebrow">Stories &amp; Tips</span>
+    <h2 class="ds-section-title" id="blog-title">From our community</h2>
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pregnancy">Pregnancy</button>
+      <button class="filter-btn" data-filter="period">Period</button>
+      <button class="filter-btn" data-filter="wellness">Wellness</button>
+      <button class="filter-btn" data-filter="nutrition">Nutrition</button>
+    </div>
+    <div class="ds-blog-grid" id="blog-grid-inner">
+      <div class="ds-blog-card ds-reveal" data-cat="pregnancy"><div class="ds-blog-card__thumb" style="background:linear-gradient(135deg,#ffe0ee,#f3e8ff)">🤰</div><div class="ds-blog-card__body"><span class="ds-blog-card__tag">Pregnancy</span><div class="ds-blog-card__title">Week-by-week: What I wish I knew in my first trimester</div><div class="ds-blog-card__excerpt">From morning sickness hacks to the first heartbeat — a first-time mum shares her honest journey.</div><div class="ds-blog-card__footer"><span class="ds-blog-card__author">Amara O.</span><a href="#" class="ds-blog-card__link">Read more →</a></div></div></div>
+      <div class="ds-blog-card ds-reveal" style="transition-delay:.07s" data-cat="period"><div class="ds-blog-card__thumb" style="background:linear-gradient(135deg,#ede0ff,#fce4ec)">📅</div><div class="ds-blog-card__body"><span class="ds-blog-card__tag">Period</span><div class="ds-blog-card__title">How tracking my cycle changed my relationship with my body</div><div class="ds-blog-card__excerpt">Understanding ovulation and fertile windows helped me feel in control for the first time.</div><div class="ds-blog-card__footer"><span class="ds-blog-card__author">Sofia M.</span><a href="#" class="ds-blog-card__link">Read more →</a></div></div></div>
+      <div class="ds-blog-card ds-reveal" style="transition-delay:.14s" data-cat="wellness"><div class="ds-blog-card__thumb" style="background:linear-gradient(135deg,#e0ffe8,#f3e8ff)">🧘</div><div class="ds-blog-card__body"><span class="ds-blog-card__tag">Wellness</span><div class="ds-blog-card__title">5 yoga poses that genuinely helped my anxiety</div><div class="ds-blog-card__excerpt">The mood-based yoga feature in BloomCare became my daily ritual. Here's what worked for me.</div><div class="ds-blog-card__footer"><span class="ds-blog-card__author">Priya K.</span><a href="#" class="ds-blog-card__link">Read more →</a></div></div></div>
+      <div class="ds-blog-card ds-reveal" style="transition-delay:.21s" data-cat="nutrition"><div class="ds-blog-card__thumb" style="background:linear-gradient(135deg,#fff0e0,#e0ffe8)">🥗</div><div class="ds-blog-card__body"><span class="ds-blog-card__tag">Nutrition</span><div class="ds-blog-card__title">Eating for two: my pregnancy nutrition guide</div><div class="ds-blog-card__excerpt">The nutrition calculator helped me hit my iron and calcium targets every single day.</div><div class="ds-blog-card__footer"><span class="ds-blog-card__author">Lena R.</span><a href="#" class="ds-blog-card__link">Read more →</a></div></div></div>
+      <div class="ds-blog-card ds-reveal" style="transition-delay:.28s" data-cat="period"><div class="ds-blog-card__thumb" style="background:linear-gradient(135deg,#fce4ec,#ede0ff)">💊</div><div class="ds-blog-card__body"><span class="ds-blog-card__tag">Period</span><div class="ds-blog-card__title">Managing PCOS with cycle tracking — my 6-month update</div><div class="ds-blog-card__excerpt">Logging symptoms and predictions helped my doctor understand my irregular cycles better.</div><div class="ds-blog-card__footer"><span class="ds-blog-card__author">Nadia T.</span><a href="#" class="ds-blog-card__link">Read more →</a></div></div></div>
+      <div class="ds-blog-card ds-reveal" style="transition-delay:.35s" data-cat="wellness"><div class="ds-blog-card__thumb" style="background:linear-gradient(135deg,#e0f0ff,#f3e8ff)">😴</div><div class="ds-blog-card__body"><span class="ds-blog-card__tag">Wellness</span><div class="ds-blog-card__title">Building a 7-day wellness streak — and keeping it</div><div class="ds-blog-card__excerpt">The streak counter sounds simple, but it genuinely changed my daily habits over three months.</div><div class="ds-blog-card__footer"><span class="ds-blog-card__author">Yuki S.</span><a href="#" class="ds-blog-card__link">Read more →</a></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="ds-section ds-section--alt" aria-labelledby="testi-title">
+  <div class="ds-section__inner">
+    <span class="ds-eyebrow">Testimonials</span>
+    <h2 class="ds-section-title" id="testi-title">What our users say</h2>
+    <p class="ds-section-sub">Real feedback from real women.</p>
+    <div class="ds-testi-grid">
+      <div class="ds-testi-card ds-reveal"><div class="ds-testi-card__stars">★★★★★</div><p class="ds-testi-card__text">"The pregnancy tracker is incredible. Week-by-week milestones and diet tips kept me informed and calm."</p><div class="ds-testi-card__author"><div class="ds-testi-card__avatar">👩</div><div><div class="ds-testi-card__name">Amara O.</div><div class="ds-testi-card__role">First-time mum, 28</div></div></div></div>
+      <div class="ds-testi-card ds-reveal" style="transition-delay:.1s"><div class="ds-testi-card__stars">★★★★★</div><p class="ds-testi-card__text">"I finally understand my cycle. The period tracker predicted my next period perfectly."</p><div class="ds-testi-card__author"><div class="ds-testi-card__avatar">👩‍🦱</div><div><div class="ds-testi-card__name">Sofia M.</div><div class="ds-testi-card__role">Fitness enthusiast, 24</div></div></div></div>
+      <div class="ds-testi-card ds-reveal" style="transition-delay:.2s"><div class="ds-testi-card__stars">★★★★★</div><p class="ds-testi-card__text">"The wellness module is my daily ritual. Mood-based yoga has genuinely reduced my anxiety."</p><div class="ds-testi-card__author"><div class="ds-testi-card__avatar">👩‍🦰</div><div><div class="ds-testi-card__name">Priya K.</div><div class="ds-testi-card__role">Yoga practitioner, 31</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="ds-cta"><div class="ds-cta__inner"><h2>Share your story</h2><p>Join our community and inspire other women on their health journey.</p><div class="ds-cta__btns"><a href="signup.html" class="ds-btn-white">Join BloomCare</a><a href="features.html" class="ds-btn-ghost">Explore Features</a></div></div></section>
+
+<footer class="ds-footer">
+  <div class="ds-footer__grid">
+    <div class="ds-footer__brand"><div class="ds-footer__logo">🌸 BloomCare</div><p>A women's health companion built with care.</p></div>
+    <div class="ds-footer__col"><h4>Platform</h4><a href="dashboard.html">Dashboard</a><a href="pregnancy.html">Pregnancy</a><a href="period.html">Period Tracker</a><a href="nutrition.html">Nutrition</a><a href="wellness.html">Wellness</a></div>
+    <div class="ds-footer__col"><h4>Account</h4><a href="auth.html">Sign In</a><a href="signup.html">Create Account</a></div>
+    <div class="ds-footer__col"><h4>Company</h4><a href="#">About</a><a href="#">Privacy</a><a href="#">Terms</a></div>
+  </div>
+  <div class="ds-footer__bottom"><span>© 2026 BloomCare. All rights reserved.</span><span>Made with 🌸 for women's health</span></div>
+</footer>
+
+<script src="ai-chat.js"></script><script src="reminder.js"></script><script src="theme.js"></script>
+<script>
+  var nav=document.getElementById('ds-nav'),hb=document.getElementById('ds-hamburger'),mm=document.getElementById('ds-mobile');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40);},{passive:true});
+  hb.addEventListener('click',function(){var o=mm.classList.toggle('open');hb.classList.toggle('open',o);hb.setAttribute('aria-expanded',String(o));});
+  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');hb.classList.remove('open');});});
+  var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');ro.unobserve(x.target);}});},{threshold:.12});
+  document.querySelectorAll('.ds-reveal').forEach(function(el){ro.observe(el);});
+  /* Filter */
+  document.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      var f=btn.dataset.filter;
+      document.querySelectorAll('.ds-blog-card').forEach(function(card){
+        card.style.display=(f==='all'||card.dataset.cat===f)?'':'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>

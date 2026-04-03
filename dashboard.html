@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — BloomCare</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="bloomcare-ds.css" />
+  <style>
+    .db-page { min-height:100vh; background:var(--ds-grad-hero,#fdf4f9); padding-top:68px; }
+    /* Dashboard hero strip */
+    .db-hero-strip {
+      background: linear-gradient(135deg,#ff4d8d 0%,#a64dff 100%);
+      padding: 40px 48px 48px; position:relative; overflow:hidden;
+    }
+    .db-hero-strip::before { content:''; position:absolute; inset:0; background:radial-gradient(circle at 70% 50%,rgba(255,255,255,.1) 0%,transparent 60%); }
+    .db-hero-strip__inner { max-width:1200px; margin:0 auto; position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+    .db-greeting h1 { font-size:clamp(1.6rem,3vw,2.2rem); font-weight:900; color:#fff; margin-bottom:6px; }
+    .db-greeting p { font-size:.95rem; color:rgba(255,255,255,.85); }
+    .db-hero-actions { display:flex; gap:12px; flex-wrap:wrap; }
+    .db-hero-actions a { padding:10px 22px; border-radius:50px; font-family:var(--ds-font); font-size:.875rem; font-weight:700; text-decoration:none; transition:transform .22s,box-shadow .22s; }
+    .db-btn-white { background:#fff; color:#ff4d8d; box-shadow:0 4px 16px rgba(0,0,0,.15); }
+    .db-btn-white:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.22); color:#ff4d8d; }
+    .db-btn-ghost { background:rgba(255,255,255,.15); color:#fff; border:1.5px solid rgba(255,255,255,.5); }
+    .db-btn-ghost:hover { background:rgba(255,255,255,.25); transform:translateY(-2px); color:#fff; }
+    /* Cards grid — proper responsive, no negative margin overlap */
+    .db-cards-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 48px 64px;  /* positive top margin, no overlap */
+    }
+    /* 4-col desktop → 2-col tablet → 1-col mobile */
+    .db-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+    /* Quick actions — 6-col desktop → 3-col tablet → 2-col mobile */
+    .db-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    @media (max-width: 1024px) {
+      .db-grid { grid-template-columns: repeat(2, 1fr); }
+      .db-quick-grid { grid-template-columns: repeat(3, 1fr); }
+      .db-cards-wrap { padding: 28px 24px 48px; }
+    }
+    @media (max-width: 600px) {
+      .db-grid { grid-template-columns: 1fr; }
+      .db-quick-grid { grid-template-columns: repeat(2, 1fr); }
+      .db-cards-wrap { padding: 24px 16px 40px; }
+    }
+    .db-quick-card {
+      background:#fff; border-radius:16px; border:1.5px solid rgba(255,77,141,.1);
+      padding:20px 16px; text-align:center; text-decoration:none;
+      box-shadow:0 4px 16px rgba(166,77,255,.08);
+      transition:transform .22s,box-shadow .22s,border-color .22s;
+      display:flex; flex-direction:column; align-items:center; gap:10px;
+    }
+    .db-quick-card:hover { transform:translateY(-4px); box-shadow:0 10px 28px rgba(166,77,255,.16); border-color:rgba(255,77,141,.22); }
+    .db-quick-card__icon { font-size:1.8rem; }
+    .db-quick-card__label { font-size:.82rem; font-weight:700; color:#1a0a2e; }
+    /* Section heading */
+    .db-section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    .db-section-head h2 { font-size:1.1rem; font-weight:800; color:#1a0a2e; }
+    .db-section-head a { font-size:.8rem; font-weight:700; color:#ff4d8d; text-decoration:none; }
+    /* Activity list */
+    .db-activity { background:#fff; border-radius:16px; border:1.5px solid rgba(255,77,141,.1); padding:20px; box-shadow:0 4px 16px rgba(166,77,255,.08); }
+    .db-activity-item { display:flex; align-items:center; gap:14px; padding:12px 0; border-bottom:1px solid rgba(255,77,141,.08); }
+    .db-activity-item:last-child { border-bottom:none; padding-bottom:0; }
+    .db-activity-icon { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .db-activity-text { flex:1; }
+    .db-activity-title { font-size:.875rem; font-weight:700; color:#1a0a2e; }
+    .db-activity-sub { font-size:.75rem; color:#6b4f7a; margin-top:2px; }
+    .db-activity-time { font-size:.72rem; color:#6b4f7a; white-space:nowrap; }
+    @media(max-width:768px){ .db-hero-strip{padding:32px 20px 40px;} }
+  </style>
+</head>
+<body class="db-page">
+
+<nav class="ds-nav" id="ds-nav">
+  <a href="index.html" class="ds-nav__logo"><div class="ds-nav__logo-icon">🌸</div>BloomCare</a>
+  <ul class="ds-nav__links">
+    <li><a href="index.html">Home</a></li><li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="pregnancy.html">Pregnancy</a></li><li><a href="period.html">Period Tracker</a></li>
+    <li><a href="features.html">Features</a></li><li><a href="stories.html">Stories</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="auth.html" class="ds-nav__cta" id="db-logout-btn">Sign Out</a>
+    <button class="ds-nav__hamburger" id="ds-hamburger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="ds-nav__mobile" id="ds-mobile">
+  <a href="index.html">🏠 Home</a><a href="dashboard.html">📊 Dashboard</a>
+  <a href="pregnancy.html">🤰 Pregnancy</a><a href="period.html">📅 Period Tracker</a>
+  <a href="nutrition.html">🥗 Nutrition</a><a href="wellness.html">🧘 Wellness</a>
+  <a href="auth.html" class="ds-nav__cta">Sign Out</a>
+</div>
+
+<!-- Hero strip -->
+<div class="db-hero-strip">
+  <div class="db-hero-strip__inner">
+    <div class="db-greeting">
+      <h1 id="db-greeting-text">Good morning 🌸</h1>
+      <p>Here's your health summary for today.</p>
+    </div>
+    <div class="db-hero-actions">
+      <a href="#" class="db-btn-white" onclick="event.preventDefault();if(window.rmOpen)window.rmOpen();">+ Add Reminder</a>
+      <a href="auth.html" class="db-btn-ghost" id="db-logout-link">Sign Out</a>
+    </div>
+  </div>
+</div>
+
+<!-- Cards -->
+<div class="db-cards-wrap">
+  <!-- Stat cards -->
+  <div class="db-grid">
+    <div class="ds-stat-card ds-reveal">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="ds-stat-card__icon" style="background:linear-gradient(135deg,#ffe0ee,#ffc0d8)">🤰</div>
+        <div><div class="ds-stat-card__label">Pregnancy</div><div class="ds-stat-card__value">Week 24</div></div>
+      </div>
+      <div class="ds-stat-card__sub">2nd Trimester · 60% complete</div>
+      <div class="ds-stat-card__bar"><div class="ds-stat-card__bar-fill" style="--ds-bar-w:60%;width:60%"></div></div>
+      <a href="pregnancy.html" style="font-size:.78rem;font-weight:700;color:#ff4d8d;text-decoration:none;">View tracker →</a>
+    </div>
+    <div class="ds-stat-card ds-reveal" style="transition-delay:.07s">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="ds-stat-card__icon" style="background:linear-gradient(135deg,#ede0ff,#d4b0ff)">📅</div>
+        <div><div class="ds-stat-card__label">Next Period</div><div class="ds-stat-card__value">12 days</div></div>
+      </div>
+      <div class="ds-stat-card__sub">Cycle day 16 of 28</div>
+      <div class="ds-stat-card__bar"><div class="ds-stat-card__bar-fill" style="--ds-bar-w:57%;width:57%;background:linear-gradient(90deg,#8b5cf6,#a64dff)"></div></div>
+      <a href="period.html" style="font-size:.78rem;font-weight:700;color:#a64dff;text-decoration:none;">View cycle →</a>
+    </div>
+    <div class="ds-stat-card ds-reveal" style="transition-delay:.14s">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="ds-stat-card__icon" style="background:linear-gradient(135deg,#e0ffe8,#b0f0c0)">🥗</div>
+        <div><div class="ds-stat-card__label">Daily Calories</div><div class="ds-stat-card__value">1,840</div></div>
+      </div>
+      <div class="ds-stat-card__sub">kcal target · Protein 92g</div>
+      <div class="ds-stat-card__bar"><div class="ds-stat-card__bar-fill" style="--ds-bar-w:72%;width:72%;background:linear-gradient(90deg,#22c55e,#16a34a)"></div></div>
+      <a href="nutrition.html" style="font-size:.78rem;font-weight:700;color:#16a34a;text-decoration:none;">View nutrition →</a>
+    </div>
+    <div class="ds-stat-card ds-reveal" style="transition-delay:.21s">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="ds-stat-card__icon" style="background:linear-gradient(135deg,#fff0e0,#ffd4a0)">🔥</div>
+        <div><div class="ds-stat-card__label">Wellness Streak</div><div class="ds-stat-card__value">7 days</div></div>
+      </div>
+      <div class="ds-stat-card__sub">Keep it up! Best: 14 days</div>
+      <div class="ds-stat-card__bar"><div class="ds-stat-card__bar-fill" style="--ds-bar-w:50%;width:50%;background:linear-gradient(90deg,#f59e0b,#f97316)"></div></div>
+      <a href="wellness.html" style="font-size:.78rem;font-weight:700;color:#f97316;text-decoration:none;">View wellness →</a>
+    </div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="ds-progress-wrap ds-reveal" style="margin-bottom:32px;">
+    <div class="ds-progress-header">
+      <span class="ds-progress-label">Pregnancy Progress — Week 24 of 40</span>
+      <span class="ds-progress-pct">60%</span>
+    </div>
+    <div class="ds-progress-track"><div class="ds-progress-fill" style="width:60%"></div></div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="db-section-head"><h2>Quick Actions</h2></div>
+  <div class="db-quick-grid">
+    <a href="pregnancy.html" class="db-quick-card"><span class="db-quick-card__icon">🤰</span><span class="db-quick-card__label">Pregnancy</span></a>
+    <a href="period.html" class="db-quick-card"><span class="db-quick-card__icon">📅</span><span class="db-quick-card__label">Period Tracker</span></a>
+    <a href="nutrition.html" class="db-quick-card"><span class="db-quick-card__icon">🥗</span><span class="db-quick-card__label">Nutrition</span></a>
+    <a href="wellness.html" class="db-quick-card"><span class="db-quick-card__icon">🧘</span><span class="db-quick-card__label">Wellness</span></a>
+    <a href="#" class="db-quick-card" onclick="event.preventDefault();if(window.rmOpen)window.rmOpen();"><span class="db-quick-card__icon">🔔</span><span class="db-quick-card__label">Reminders</span></a>
+    <a href="#" class="db-quick-card" onclick="event.preventDefault();if(window.toggleChat)toggleChat();"><span class="db-quick-card__icon">💬</span><span class="db-quick-card__label">AI Chat</span></a>
+  </div>
+
+  <!-- Recent activity -->
+  <div class="db-section-head"><h2>Recent Activity</h2><a href="#">View all</a></div>
+  <div class="db-activity">
+    <div class="db-activity-item"><div class="db-activity-icon" style="background:linear-gradient(135deg,#ffe0ee,#ffc0d8)">🤰</div><div class="db-activity-text"><div class="db-activity-title">Checked Week 24 development</div><div class="db-activity-sub">Baby is the size of an ear of corn</div></div><span class="db-activity-time">Today</span></div>
+    <div class="db-activity-item"><div class="db-activity-icon" style="background:linear-gradient(135deg,#e0ffe8,#b0f0c0)">🥗</div><div class="db-activity-text"><div class="db-activity-title">Nutrition targets calculated</div><div class="db-activity-sub">1,840 kcal · Moderate activity</div></div><span class="db-activity-time">Yesterday</span></div>
+    <div class="db-activity-item"><div class="db-activity-icon" style="background:linear-gradient(135deg,#fff0e0,#ffd4a0)">🧘</div><div class="db-activity-text"><div class="db-activity-title">Wellness check-in completed</div><div class="db-activity-sub">Mood: Calm · Streak extended to 7 days</div></div><span class="db-activity-time">2 days ago</span></div>
+    <div class="db-activity-item"><div class="db-activity-icon" style="background:linear-gradient(135deg,#ede0ff,#d4b0ff)">📅</div><div class="db-activity-text"><div class="db-activity-title">Cycle data logged</div><div class="db-activity-sub">Last period: 16 days ago · Cycle: 28 days</div></div><span class="db-activity-time">3 days ago</span></div>
+  </div>
+</div>
+
+<script src="script.js"></script><script src="ai-chat.js"></script><script src="reminder.js"></script><script src="theme.js"></script>
+<script>
+  if(typeof checkSession==='function')checkSession();
+  if(typeof initEmergencyButton==='function')initEmergencyButton();
+  /* Greeting */
+  (function(){
+    var h=new Date().getHours(),g='Good morning';
+    if(h>=12&&h<17)g='Good afternoon';else if(h>=17)g='Good evening';
+    try{var u=JSON.parse(localStorage.getItem('currentUser'));if(u&&u.name)g+=', '+u.name.split(' ')[0];}catch(e){}
+    document.getElementById('db-greeting-text').textContent=g+' 🌸';
+  }());
+  /* Logout */
+  function doLogout(){if(typeof logoutUser==='function')logoutUser();else{localStorage.removeItem('currentUser');window.location.href='auth.html';}}
+  document.getElementById('db-logout-btn').addEventListener('click',function(e){e.preventDefault();doLogout();});
+  document.getElementById('db-logout-link').addEventListener('click',function(e){e.preventDefault();doLogout();});
+  /* Nav */
+  var nav=document.getElementById('ds-nav'),hb=document.getElementById('ds-hamburger'),mm=document.getElementById('ds-mobile');
+  window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>40);},{passive:true});
+  hb.addEventListener('click',function(){var o=mm.classList.toggle('open');hb.classList.toggle('open',o);});
+  mm.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mm.classList.remove('open');hb.classList.remove('open');});});
+  /* Reveal */
+  var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');ro.unobserve(x.target);}});},{threshold:.1});
+  document.querySelectorAll('.ds-reveal').forEach(function(el){ro.observe(el);});
+</script>
+</body>
+</html>

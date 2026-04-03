@@ -1,0 +1,307 @@
+/* ============================================================
+   BloomCare — Theme System
+   All rules scoped under [data-theme] or .bt- prefix.
+   Zero conflicts with existing style.css.
+============================================================ */
+
+/* ── Smooth global transition when theme switches ── */
+*, *::before, *::after {
+  transition:
+    background-color .3s ease,
+    border-color     .3s ease,
+    color            .3s ease,
+    box-shadow       .3s ease;
+}
+
+/* ============================================================
+   THEME TOKENS  (applied to :root via JS data-theme attr)
+============================================================ */
+
+/* 1. Light Elegant (default — matches existing BloomCare palette) */
+[data-theme="light"] {
+  --bt-bg:           #fdf4f9;
+  --bt-surface:      #ffffff;
+  --bt-primary:      #e91e8c;
+  --bt-primary-dark: #c2177a;
+  --bt-secondary:    #9c27b0;
+  --bt-text:         #3d1a2e;
+  --bt-text-muted:   #7a5068;
+  --bt-border:       #f0d0e8;
+  --bt-card-bg:      #ffffff;
+  --bt-gradient:     linear-gradient(135deg, #fdf4f9 0%, #f3e8f8 55%, #fce4ec 100%);
+  --bt-nav-bg:       #ffffff;
+  --bt-shadow:       0 4px 20px rgba(233,30,140,.12);
+  --bt-shadow-sm:    0 2px 8px  rgba(233,30,140,.08);
+}
+
+/* 2. Dark Premium */
+[data-theme="dark"] {
+  --bt-bg:           #0f0a14;
+  --bt-surface:      #1a1025;
+  --bt-primary:      #e040fb;
+  --bt-primary-dark: #aa00ff;
+  --bt-secondary:    #7c4dff;
+  --bt-text:         #f3e5f5;
+  --bt-text-muted:   #b39ddb;
+  --bt-border:       #3d2060;
+  --bt-card-bg:      #1e1530;
+  --bt-gradient:     linear-gradient(135deg, #0f0a14 0%, #1a0533 55%, #0d0820 100%);
+  --bt-nav-bg:       #130d1e;
+  --bt-shadow:       0 4px 24px rgba(224,64,251,.25);
+  --bt-shadow-sm:    0 2px 10px rgba(224,64,251,.15);
+}
+
+/* 3. Feminine Pastel */
+[data-theme="pastel"] {
+  --bt-bg:           #fff0f6;
+  --bt-surface:      #ffffff;
+  --bt-primary:      #f06292;
+  --bt-primary-dark: #e91e63;
+  --bt-secondary:    #ce93d8;
+  --bt-text:         #4a1942;
+  --bt-text-muted:   #9c6b8e;
+  --bt-border:       #f8bbd0;
+  --bt-card-bg:      #fff5f9;
+  --bt-gradient:     linear-gradient(135deg, #fff0f6 0%, #fce4ec 50%, #f3e5f5 100%);
+  --bt-nav-bg:       #fff5f9;
+  --bt-shadow:       0 4px 20px rgba(240,98,146,.14);
+  --bt-shadow-sm:    0 2px 8px  rgba(240,98,146,.09);
+}
+
+/* 4. Nature Calm */
+[data-theme="nature"] {
+  --bt-bg:           #f1f8f1;
+  --bt-surface:      #ffffff;
+  --bt-primary:      #2e7d32;
+  --bt-primary-dark: #1b5e20;
+  --bt-secondary:    #558b2f;
+  --bt-text:         #1b2e1b;
+  --bt-text-muted:   #4e6b4e;
+  --bt-border:       #c8e6c9;
+  --bt-card-bg:      #f9fdf9;
+  --bt-gradient:     linear-gradient(135deg, #f1f8f1 0%, #e8f5e9 55%, #f0f4e8 100%);
+  --bt-nav-bg:       #ffffff;
+  --bt-shadow:       0 4px 20px rgba(46,125,50,.12);
+  --bt-shadow-sm:    0 2px 8px  rgba(46,125,50,.08);
+}
+
+/* 5. Sunset Glow */
+[data-theme="sunset"] {
+  --bt-bg:           #fff8f0;
+  --bt-surface:      #ffffff;
+  --bt-primary:      #f4511e;
+  --bt-primary-dark: #bf360c;
+  --bt-secondary:    #e91e8c;
+  --bt-text:         #3e1a0a;
+  --bt-text-muted:   #8d4e2a;
+  --bt-border:       #ffccbc;
+  --bt-card-bg:      #fff3e0;
+  --bt-gradient:     linear-gradient(135deg, #fff8f0 0%, #ffe0b2 40%, #fce4ec 100%);
+  --bt-nav-bg:       #ffffff;
+  --bt-shadow:       0 4px 20px rgba(244,81,30,.14);
+  --bt-shadow-sm:    0 2px 8px  rgba(244,81,30,.09);
+}
+
+/* 6. Ocean Blue */
+[data-theme="ocean"] {
+  --bt-bg:           #e8f4fd;
+  --bt-surface:      #ffffff;
+  --bt-primary:      #0288d1;
+  --bt-primary-dark: #01579b;
+  --bt-secondary:    #00bcd4;
+  --bt-text:         #0a2540;
+  --bt-text-muted:   #3a6b8a;
+  --bt-border:       #b3e5fc;
+  --bt-card-bg:      #f0f9ff;
+  --bt-gradient:     linear-gradient(135deg, #e8f4fd 0%, #e0f7fa 55%, #e3f2fd 100%);
+  --bt-nav-bg:       #ffffff;
+  --bt-shadow:       0 4px 20px rgba(2,136,209,.14);
+  --bt-shadow-sm:    0 2px 8px  rgba(2,136,209,.09);
+}
+
+/* ============================================================
+   APPLY TOKENS → existing BloomCare CSS variables
+   This bridges the theme system with style.css without editing it.
+============================================================ */
+[data-theme] {
+  --color-bg:           var(--bt-bg);
+  --color-surface:      var(--bt-surface);
+  --color-primary:      var(--bt-primary);
+  --color-primary-dark: var(--bt-primary-dark);
+  --color-secondary:    var(--bt-secondary);
+  --color-text:         var(--bt-text);
+  --color-text-muted:   var(--bt-text-muted);
+  --color-border:       var(--bt-border);
+  --shadow:             var(--bt-shadow);
+  --shadow-sm:          var(--bt-shadow-sm);
+  background-color:     var(--bt-bg);
+  color:                var(--bt-text);
+
+  /* ── Bridge → bloomcare-ds.css design system tokens ── */
+  --ds-pink:        var(--bt-primary);
+  --ds-pink-dark:   var(--bt-primary-dark);
+  --ds-purple:      var(--bt-secondary);
+  --ds-purple-dark: var(--bt-primary-dark);
+  --ds-text:        var(--bt-text);
+  --ds-muted:       var(--bt-text-muted);
+  --ds-border:      var(--bt-border);
+  --ds-surface:     var(--bt-surface);
+  --ds-shadow:      var(--bt-shadow);
+  --ds-shadow-sm:   var(--bt-shadow-sm);
+  --ds-grad:        linear-gradient(135deg, var(--bt-primary) 0%, var(--bt-secondary) 100%);
+  --ds-grad-soft:   var(--bt-gradient);
+  --ds-grad-hero:   var(--bt-gradient);
+}
+
+/* ============================================================
+   FLOATING THEME BUTTON
+============================================================ */
+#bt-fab {
+  position: fixed;
+  bottom: 88px; /* above SOS fab */
+  right: 24px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--bt-primary, #e91e8c), var(--bt-secondary, #9c27b0));
+  color: #fff;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  z-index: 9980;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,.25);
+  transition: transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
+}
+#bt-fab:hover { transform: scale(1.12) rotate(15deg); box-shadow: 0 8px 28px rgba(0,0,0,.3); }
+#bt-fab:active { transform: scale(.95); }
+
+/* ============================================================
+   THEME PANEL
+============================================================ */
+#bt-panel {
+  position: fixed;
+  top: 50%;
+  right: 24px;
+  transform: translateY(-50%) translateX(calc(100% + 32px));
+  width: 300px;
+  max-height: 90vh;
+  overflow-y: auto;
+  z-index: 9981;
+  border-radius: 20px;
+  padding: 24px 20px 20px;
+  /* Glassmorphism */
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(255,255,255,.6);
+  box-shadow: 0 12px 48px rgba(0,0,0,.18), 0 2px 8px rgba(0,0,0,.08);
+  transition: transform .38s cubic-bezier(.34,1.2,.64,1), opacity .3s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+[data-theme="dark"] #bt-panel {
+  background: rgba(26,16,37,.82);
+  border-color: rgba(255,255,255,.12);
+}
+#bt-panel.bt-open {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Panel header */
+.bt-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.bt-panel__title {
+  font-size: 1rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--bt-primary, #e91e8c), var(--bt-secondary, #9c27b0));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.bt-panel__close {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: rgba(0,0,0,.08); border: none; cursor: pointer;
+  font-size: .9rem; color: var(--bt-text, #3d1a2e);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, transform .2s;
+}
+.bt-panel__close:hover { background: rgba(0,0,0,.16); transform: rotate(90deg); }
+
+/* Auto mode toggle */
+.bt-auto-row {
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(0,0,0,.04); border-radius: 10px;
+  padding: 10px 14px; margin-bottom: 16px;
+}
+[data-theme="dark"] .bt-auto-row { background: rgba(255,255,255,.06); }
+.bt-auto-label { font-size: .8rem; font-weight: 700; color: var(--bt-text, #3d1a2e); }
+.bt-auto-sub   { font-size: .68rem; color: var(--bt-text-muted, #7a5068); margin-top: 1px; }
+/* Toggle switch */
+.bt-toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.bt-toggle input { opacity: 0; width: 0; height: 0; }
+.bt-toggle__track {
+  position: absolute; inset: 0; border-radius: 11px;
+  background: #ccc; cursor: pointer;
+  transition: background .25s;
+}
+.bt-toggle input:checked + .bt-toggle__track { background: var(--bt-primary, #e91e8c); }
+.bt-toggle__track::after {
+  content: ''; position: absolute; top: 3px; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%; background: #fff;
+  transition: transform .25s;
+}
+.bt-toggle input:checked + .bt-toggle__track::after { transform: translateX(18px); }
+
+/* Theme grid */
+.bt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Theme card */
+.bt-card {
+  border-radius: 14px;
+  border: 2px solid transparent;
+  padding: 12px 10px;
+  cursor: pointer;
+  background: rgba(255,255,255,.6);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+  position: relative;
+  text-align: center;
+}
+[data-theme="dark"] .bt-card { background: rgba(255,255,255,.06); }
+.bt-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.14); }
+.bt-card--active {
+  border-color: var(--bt-primary, #e91e8c);
+  box-shadow: 0 0 0 3px rgba(233,30,140,.18), 0 8px 24px rgba(0,0,0,.12);
+}
+.bt-card__check {
+  position: absolute; top: 7px; right: 7px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--bt-primary, #e91e8c); color: #fff;
+  font-size: .65rem; display: none;
+  align-items: center; justify-content: center;
+}
+.bt-card--active .bt-card__check { display: flex; }
+.bt-card__swatches { display: flex; gap: 5px; justify-content: center; margin-bottom: 8px; }
+.bt-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.7); }
+.bt-card__name { font-size: .78rem; font-weight: 700; color: var(--bt-text, #3d1a2e); margin-bottom: 2px; }
+.bt-card__desc { font-size: .65rem; color: var(--bt-text-muted, #7a5068); line-height: 1.4; }
+
+/* Scrollbar */
+#bt-panel::-webkit-scrollbar { width: 4px; }
+#bt-panel::-webkit-scrollbar-track { background: transparent; }
+#bt-panel::-webkit-scrollbar-thumb { background: rgba(0,0,0,.15); border-radius: 2px; }
+
+/* Mobile */
+@media (max-width: 480px) {
+  #bt-panel { width: calc(100vw - 32px); right: 16px; top: auto; bottom: 80px; transform: translateY(20px) scale(.96); }
+  #bt-panel.bt-open { transform: translateY(0) scale(1); }
+  #bt-fab { bottom: 80px; right: 16px; }
+}
